@@ -21,9 +21,9 @@ import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.asPrice
-import com.rsalanga.knowledgebase.compose.mvvm.data.Order
-import com.rsalanga.knowledgebase.compose.mvvm.data.OrderTab
-import com.rsalanga.knowledgebase.compose.mvvm.data.OrdersRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.Order
+import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.OrderTab
+import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.OrdersRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flatMapLatest

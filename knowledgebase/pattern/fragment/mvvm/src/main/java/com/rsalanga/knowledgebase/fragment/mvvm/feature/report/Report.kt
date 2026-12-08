@@ -29,8 +29,8 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.asString
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.ReportRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.ReportRow
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.report.ReportRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.report.ReportRow
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.navigateUp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

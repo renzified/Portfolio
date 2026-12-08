@@ -201,11 +201,12 @@ of reloading from page 0.
 
 ## FMVVM-P7 — Errors are state (MUST)
 - Every flow that reaches `stateIn` has a `.catch { emit(Error…) }` (or the repository returns
-  `Result`).
+  a typed `AppResult`, FMVVM-D4).
 - Every `viewModelScope.launch` that can fail handles the failure and writes it into state
   (`userMessage`, `Error` phase). Never let an exception escape `viewModelScope`.
 - `CancellationException` is never swallowed — `runCatching` around a suspend call must rethrow it
-  (or use a `suspendRunCatching` helper).
+  (or use a `suspendRunCatching` helper). Repositories already do this with `safeCall`
+  (FMVVM-R4), so a VM only needs it around its own work.
 
 ## FMVVM-P8 — Injected dispatchers (MUST)
 ```kotlin

@@ -30,7 +30,8 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.asString
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.SearchRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.fold
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.search.SearchRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.navigateUp
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -74,7 +75,7 @@ class SearchViewModel(private val repository: SearchRepository) : ViewModel() {
         emit(
             repository.search(text).fold(
                 onSuccess = { SearchUiState.Results(it) },
-                onFailure = { SearchUiState.Error(UiText.Res(R.string.search_failed)) }
+                onFailure = { _ -> SearchUiState.Error(UiText.Res(R.string.search_failed)) }
             )
         )
     }

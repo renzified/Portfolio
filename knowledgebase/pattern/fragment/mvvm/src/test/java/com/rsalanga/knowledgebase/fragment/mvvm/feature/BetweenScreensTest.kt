@@ -4,8 +4,9 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.lifecycle.SavedStateHandle
 import com.rsalanga.knowledgebase.fragment.mvvm.R
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
-import com.rsalanga.knowledgebase.fragment.mvvm.data.messages.UserMessages
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.SaveTaskUseCase
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.detail.TaskDetailUiState
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.detail.TaskDetailViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.edit.EditTaskViewModel
@@ -35,13 +36,20 @@ class BetweenScreensTest {
     private val labels = FakeLabelRepository()
     private val userMessages = UserMessages()
 
-    private fun editViewModel(taskId: Long?) =
-        EditTaskViewModel(taskId, repository, labels, userMessages, SavedStateHandle())
+    private fun editViewModel(taskId: Long?) = EditTaskViewModel(
+        taskId,
+        repository,
+        SaveTaskUseCase(repository),
+        labels,
+        userMessages,
+        SavedStateHandle()
+    )
 
     @Test
     fun `N1 N2 - the detail VM gets only the id and loads the task itself`() = runTest {
         repository.emit(listOf(task(7, "From the repository")))
-        val detail = TaskDetailViewModel(7, repository, labels) // constructed with the id only
+        // Constructed with the id only.
+        val detail = TaskDetailViewModel(7, repository, labels, userMessages)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             detail.uiState.collect {}
         }
@@ -65,7 +73,7 @@ class BetweenScreensTest {
     fun `N5 - a change made on one screen reaches another through the repository`() = runTest {
         repository.emit(listOf(task(1, done = false)))
         val list = TaskListViewModel(repository, labels, SavedStateHandle())
-        val detail = TaskDetailViewModel(1, repository, labels)
+        val detail = TaskDetailViewModel(1, repository, labels, userMessages)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { list.uiState.collect {} }
 
         detail.toggleDone() // no event sent to the list VM

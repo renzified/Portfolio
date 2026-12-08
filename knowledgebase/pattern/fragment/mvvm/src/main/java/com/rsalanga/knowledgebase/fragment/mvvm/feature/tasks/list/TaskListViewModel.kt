@@ -6,12 +6,14 @@ import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.fragment.mvvm.R
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.fragment.mvvm.data.label.Label
-import com.rsalanga.knowledgebase.fragment.mvvm.data.label.LabelRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.Task
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskFilter
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskId
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.fold
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.onFailure
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.Label
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.LabelRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Task
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskFilter
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -75,6 +77,7 @@ class TaskListViewModel(
     fun refresh() {
         viewModelScope.launch {
             isRefreshing.value = true
+            // FMVVM-D4: the failure is a typed value; the VM turns it into text (FMVVM-M5).
             repository.refresh()
                 .onFailure { userMessage.value = UiText.Res(R.string.refresh_failed) }
             isRefreshing.value = false
@@ -82,13 +85,18 @@ class TaskListViewModel(
     }
 
     fun toggleDone(id: TaskId) {
-        viewModelScope.launch { repository.toggleDone(id) }
+        viewModelScope.launch {
+            repository.toggleDone(id)
+                .onFailure { userMessage.value = UiText.Res(R.string.error_generic) }
+        }
     }
 
     fun delete(id: TaskId) {
         viewModelScope.launch {
-            repository.delete(id)
-            userMessage.value = UiText.Res(R.string.task_deleted)
+            userMessage.value = repository.delete(id).fold(
+                onSuccess = { UiText.Res(R.string.task_deleted) },
+                onFailure = { UiText.Res(R.string.error_generic) }
+            )
         }
     }
 

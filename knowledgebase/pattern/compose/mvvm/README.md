@@ -1,4 +1,4 @@
-# MVVM — House Rules (Jetpack Compose · Koin · Navigation 3)
+# MVVM — House Rules (Jetpack Compose · Koin · Navigation 3 · Domain & Data layers)
 
 A rulebook, not a tutorial. Every rule has an ID so it can be cited in code review
 (`"breaks MVVM-C2"`). Words are used strictly:
@@ -17,13 +17,15 @@ one screen per chapter, listing the demo screens for that chapter's rules.
 
 ```sh
 ./gradlew :knowledgebase:pattern:compose:mvvm:installDebug      # run the catalog
-./gradlew :knowledgebase:pattern:compose:mvvm:testDebugUnitTest # ViewModel tests (T1–T3, chapter 10)
+./gradlew :knowledgebase:pattern:compose:mvvm:testDebugUnitTest # VM, use case, repository, mapper and layer tests
 ./gradlew :knowledgebase:pattern:compose:mvvm:connectedDebugAndroidTest # Screen UI test (T4)
 ```
 
-Data is in-memory (`data/`), with deliberate failures so error paths can be tried: every second
-task refresh fails, the first profile load fails, searching "error" fails, and
-`taken@example.com` is already registered.
+Code is split into three layers (chapter 11): `feature/` (UI), `domain/` (models, repository
+interfaces, use cases, typed errors) and `data/` (repository implementations, data sources,
+DTOs, entities, mappers). Sources are simulated in memory, with deliberate failures so error
+paths can be tried: every second task refresh fails, the first profile load fails, searching
+"error" fails, and `taken@example.com` is already registered.
 
 ## Chapters
 
@@ -39,14 +41,18 @@ task refresh fails, the first profile load fails, searching "error" fails, and
 | 8 | [08-input-and-high-frequency.md](docs/08-input-and-high-frequency.md) | Text fields, search debounce, gestures, animations, phase deferral |
 | 9 | [09-testing.md](docs/09-testing.md) | Testing both state styles and stateless screens |
 | 10 | [10-between-screens.md](docs/10-between-screens.md) | Nav key contents, returning results, notifying other screens, app-level messages, session changes |
-| 11 | [11-review-checklist.md](docs/11-review-checklist.md) | Anti-patterns + PR checklist |
+| 11 | [11-layers-and-models.md](docs/11-layers-and-models.md) | Dependency rule, package layout, which model lives in which layer, mapping, when to add a model |
+| 12 | [12-domain-layer.md](docs/12-domain-layer.md) | Pure-Kotlin domain, domain models, repository interfaces, typed errors, use cases, business rules |
+| 13 | [13-data-layer.md](docs/13-data-layer.md) | Repository implementations, data sources, offline-first, `safeCall`, DTOs/entities, mappers |
+| 14 | [14-review-checklist.md](docs/14-review-checklist.md) | Anti-patterns + PR checklist |
 
 ---
 
-## The four decision trees
+## The five decision trees
 
 Run trees 1–3 in order whenever you add a new piece of state. Run tree 4 whenever a value or an
-"it happened" has to leave the screen that produced it.
+"it happened" has to leave the screen that produced it. Run tree 5 whenever you add a model or
+a data source.
 
 ### Tree 1 — Where does this state live? (chapter 3)
 
@@ -99,6 +105,24 @@ Is it data the app keeps (persisted, cached, or shown on more than one screen)?
                     └── NO  → Message for the user → app-level message queue      (MVVM-N6)
                               App-wide condition   → session/app state in a repo  (MVVM-N7)
 Never an event bus.                                                              (MVVM-N8)
+```
+
+### Tree 5 — Which model, in which layer? (chapters 11–13)
+
+```
+Does the data come from outside the process (HTTP API, database, DataStore, file, SDK)?
+├── YES → XDto (wire) / XEntity (table) in data/<area>/, + mapper to the domain  (MVVM-R6, R7)
+│         even if the fields match the domain model today.
+└── NO  → The repository MAY hold domain models directly.                       (MVVM-A6)
+
+The domain model X (no suffix, no annotations) is the only model that crosses layers. (MVVM-A4)
+Writing / creating? → XDraft in the domain.                                       (MVVM-A3)
+Screen needs a different shape? → XUi in the ViewModel's package; else pass X up. (MVVM-M6)
+
+Is there logic between the ViewModel and the repository
+(a business rule, several repositories combined, an ordered sequence)?
+├── YES → VerbNounUseCase in domain/<area>/                                       (MVVM-D5)
+└── NO  → The ViewModel calls the repository interface directly.
 ```
 
 ---
@@ -157,7 +181,7 @@ Never an event bus.                                                             
 |---|---|---|
 | M1 | Mutually exclusive phases → sealed interface. Overlays → flags inside the content state. | [TaskListUiState.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/list/TaskListUiState.kt) |
 | M2 | Don't store derived values; compute them. | [TaskListUiState.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/list/TaskListUiState.kt), [Checkout.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/checkout/Checkout.kt) |
-| M3 | Collections in UiState are read-only `List`/`Map`, never mutated after creation. | [TaskListUiState.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/list/TaskListUiState.kt), [InMemoryTaskRepository.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/InMemoryTaskRepository.kt) |
+| M3 | Collections in UiState are read-only `List`/`Map`, never mutated after creation. | [TaskListUiState.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/list/TaskListUiState.kt), [TaskDao.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/local/TaskDao.kt) |
 | M4 | Lazy list items MUST have a stable `key`. | [TaskListContent.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/list/components/TaskListContent.kt) |
 | M5 | ViewModels don't resolve strings; expose `UiText`/`@StringRes`/raw data. | [UiText.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/core/UiText.kt), [UiTextExt.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/core/ui/UiTextExt.kt) |
 | M6 | Map domain → UI models in the VM when the shape differs. | [TaskListUiState.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/list/TaskListUiState.kt) |
@@ -201,6 +225,7 @@ Never an event bus.                                                             
 | T2 | `WhileSubscribed` flows need a collector in `backgroundScope`. | [TaskListViewModelTest.kt](src/test/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/list/TaskListViewModelTest.kt) |
 | T3 | Snapshot-style VMs are asserted by reading properties directly. | [GameViewModelTests.kt](src/test/java/com/rsalanga/knowledgebase/compose/mvvm/feature/game/GameViewModelTests.kt) |
 | T4 | UI tests target `XScreen` with fake state, no ViewModel. | [TaskListScreenTest.kt](src/androidTest/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/list/TaskListScreenTest.kt), [TaskListPreviews.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/list/TaskListPreviews.kt) |
+| T5 | Use cases, repositories and mappers are tested on the JVM with fakes one layer down. | [SaveTaskUseCaseTest.kt](src/test/java/com/rsalanga/knowledgebase/compose/mvvm/domain/task/SaveTaskUseCaseTest.kt), [TaskRepositoryImplTest.kt](src/test/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/TaskRepositoryImplTest.kt) |
 
 ### Between screens — ch. 10
 | ID | Rule | Example |
@@ -210,7 +235,39 @@ Never an event bus.                                                             
 | N3 | No side channels for forward data (static holders, shared VMs, CompositionLocals). | [AppNavDisplay.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/navigation/AppNavDisplay.kt) |
 | N4 | Results go through `ResultEventBus` in entry blocks (explicit keys), are forwarded to an opener VM intent, then removed. | [AppNavDisplay.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/navigation/AppNavDisplay.kt), [LabelPicker.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/labels/LabelPicker.kt) |
 | N5 | A data change is not an event: other screens observe the repository; no "refresh" pings. | [TaskDetail.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/detail/TaskDetail.kt), [BetweenScreensTest.kt](src/test/java/com/rsalanga/knowledgebase/compose/mvvm/feature/BetweenScreensTest.kt) |
-| N6 | Messages that outlive a screen go into one app-level queue (state + `shown(id)`). | [UserMessages.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/messages/UserMessages.kt), [AppRoot.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/shell/AppRoot.kt) |
+| N6 | Messages that outlive a screen go into one app-level queue (state + `shown(id)`). | [UserMessages.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/core/messages/UserMessages.kt), [AppRoot.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/shell/AppRoot.kt) |
 | N7 | App-wide conditions (logout, session expired) are repository state; only the back-stack owner reacts. | [AppRoot.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/shell/AppRoot.kt), [SessionNavigation.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/navigation/SessionNavigation.kt) |
-| N8 | MUST NOT use an event bus between screens or VMs (only exception: Nav3 `ResultEventBus` per N4). | [UserMessages.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/messages/UserMessages.kt) |
+| N8 | MUST NOT use an event bus between screens or VMs (only exception: Nav3 `ResultEventBus` per N4). | [UserMessages.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/core/messages/UserMessages.kt) |
 | N9 | Two panes: selection is the back stack, not shared VM state. | [AppNavDisplay.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/navigation/AppNavDisplay.kt) |
+
+### Layers & models — ch. 11
+| ID | Rule | Example |
+|---|---|---|
+| A1 | Dependencies point at the domain: UI → domain ← data; only `di/` sees all layers. | [LayerDependencyTest.kt](src/test/java/com/rsalanga/knowledgebase/compose/mvvm/architecture/LayerDependencyTest.kt), [AppModules.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/di/AppModules.kt) |
+| A2 | Package by layer, then by area: `domain/<area>/`, `data/<area>/{remote,local,mapper}/`. | [domain/task/](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/task), [data/task/](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task) |
+| A3 | Every model has one home layer, named by suffix: `XDto`, `XEntity`, `X`, `XDraft`, `XError`, `XUiState`, `XUi`. | [Task.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/task/Task.kt), [TaskDto.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/remote/TaskDto.kt), [TaskEntity.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/local/TaskEntity.kt) |
+| A4 | Only domain models cross a boundary; DTOs/entities stay in data, UI models stay in the UI. | [TaskRepositoryImpl.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/TaskRepositoryImpl.kt) |
+| A5 | The outer layer maps: data maps DTO/entity ↔ domain, the VM maps domain → UI. | [TaskMappers.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/mapper/TaskMappers.kt), [TaskListUiState.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/list/TaskListUiState.kt) |
+| A6 | External source → own data model, even if identical today; in-process source → domain models directly. | [ProfileDto.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/profile/ProfileDto.kt), [InMemoryLabelRepository.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/label/InMemoryLabelRepository.kt) |
+
+### Domain layer — ch. 12
+| ID | Rule | Example |
+|---|---|---|
+| D1 | Domain is pure Kotlin: no Android, data, UI or `core/` imports (one exception: `PagingData`). | [Feed.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/feed/Feed.kt), [LayerDependencyTest.kt](src/test/java/com/rsalanga/knowledgebase/compose/mvvm/architecture/LayerDependencyTest.kt) |
+| D2 | Domain models are immutable, annotation-free, with typed ids and enums for closed sets. | [Task.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/task/Task.kt), [Store.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/store/Store.kt) |
+| D3 | Repository interfaces live in the domain, speak domain types, `observeX(): Flow` reads, `suspend` + `AppResult` writes. | [TaskRepository.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/task/TaskRepository.kt) |
+| D4 | Failures are typed `AppResult<D, E : DomainError>`; no exception crosses a layer; the VM maps errors exhaustively. | [AppResult.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/common/AppResult.kt), [DomainError.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/common/DomainError.kt), [EditTaskViewModel.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/edit/EditTaskViewModel.kt) |
+| D5 | Use cases only when they add logic; no pass-throughs; a VM may mix repositories and use cases. | [SaveTaskUseCase.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/task/SaveTaskUseCase.kt), [EditTaskViewModel.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/feature/tasks/edit/EditTaskViewModel.kt) |
+| D6 | A business rule is written once, in a domain model or use case — not in the VM or repository. | [Task.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/task/Task.kt), [RenameTaskUseCase.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/task/RenameTaskUseCase.kt) |
+| D7 | Use case shape: `VerbNounUseCase`, one `invoke`, stateless, Koin `factory`; never faked in VM tests. | [SaveTaskUseCase.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/domain/task/SaveTaskUseCase.kt), [SaveTaskUseCaseTest.kt](src/test/java/com/rsalanga/knowledgebase/compose/mvvm/domain/task/SaveTaskUseCaseTest.kt) |
+
+### Data layer — ch. 13
+| ID | Rule | Example |
+|---|---|---|
+| R1 | `XRepositoryImpl` implements the domain interface, is the source of truth, Koin `single` bound to the interface. | [TaskRepositoryImpl.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/TaskRepositoryImpl.kt), [AppModules.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/di/AppModules.kt) |
+| R2 | One data source per source, speaking data models, throwing on failure; only repositories call them. | [TaskRemoteDataSource.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/remote/TaskRemoteDataSource.kt), [TaskDao.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/local/TaskDao.kt) |
+| R3 | With a cache: read local, refresh remote → local, write remote then local. | [TaskRepositoryImpl.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/TaskRepositoryImpl.kt) |
+| R4 | Exceptions stop at the repository: every source call goes through `safeCall`; cancellation is rethrown. | [SafeCall.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/common/SafeCall.kt) |
+| R5 | The class that blocks moves the work, on an injected dispatcher. | [TaskRemoteDataSource.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/remote/TaskRemoteDataSource.kt) |
+| R6 | DTOs mirror the wire, entities mirror the table; annotations only there; neither reused as the other. | [TaskDto.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/remote/TaskDto.kt), [TaskEntity.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/local/TaskEntity.kt) |
+| R7 | Mappers are pure, total extension functions in `data/<area>/mapper/`, unit-tested. | [TaskMappers.kt](src/main/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/mapper/TaskMappers.kt), [TaskMappersTest.kt](src/test/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/TaskMappersTest.kt) |

@@ -31,8 +31,11 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.asString
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskId
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.fold
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.RenameTaskUseCase
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskError
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -56,8 +59,11 @@ data class RenameTaskUiState(
  * with its own data and logic (it saves), so it gets its own ViewModel — unlike the confirm
  * delete dialog in the list, which is just UI state inside the list's Screen.
  */
-class RenameTaskViewModel(private val taskId: Long, private val repository: TaskRepository) :
-    ViewModel() {
+class RenameTaskViewModel(
+    private val taskId: Long,
+    private val repository: TaskRepository,
+    private val renameTask: RenameTaskUseCase
+) : ViewModel() {
 
     val name = TextFieldState()
     private val outcome = MutableStateFlow(RenameTaskUiState())
@@ -84,13 +90,19 @@ class RenameTaskViewModel(private val taskId: Long, private val repository: Task
         val newName = name.text.toString()
         outcome.update { it.copy(isSaving = true, error = null) }
         viewModelScope.launch {
-            val result = repository.rename(TaskId(taskId), newName)
+            // FMVVM-D5: the title rule runs in the use case, not here.
+            val result = renameTask(TaskId(taskId), newName)
             outcome.update {
-                if (result.isSuccess) {
-                    it.copy(isSaving = false, dismissed = true)
-                } else {
-                    it.copy(isSaving = false, error = UiText.Res(R.string.rename_failed))
-                }
+                result.fold(
+                    onSuccess = { _ -> it.copy(isSaving = false, dismissed = true) },
+                    onFailure = { error ->
+                        val message = when (error) {
+                            TaskError.EmptyTitle -> R.string.rename_failed
+                            is TaskError.Data -> R.string.save_failed
+                        }
+                        it.copy(isSaving = false, error = UiText.Res(message))
+                    }
+                )
             }
         }
     }

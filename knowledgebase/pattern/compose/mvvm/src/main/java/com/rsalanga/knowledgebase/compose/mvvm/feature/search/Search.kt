@@ -24,7 +24,8 @@ import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.asString
-import com.rsalanga.knowledgebase.compose.mvvm.data.SearchRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.common.fold
+import com.rsalanga.knowledgebase.compose.mvvm.domain.search.SearchRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.StateFlow
@@ -67,7 +68,7 @@ class SearchViewModel(private val repository: SearchRepository) : ViewModel() {
         emit(
             repository.search(text).fold(
                 onSuccess = { SearchUiState.Results(it) },
-                onFailure = { SearchUiState.Error(UiText.Res(R.string.search_failed)) }
+                onFailure = { _ -> SearchUiState.Error(UiText.Res(R.string.search_failed)) }
             )
         )
     }

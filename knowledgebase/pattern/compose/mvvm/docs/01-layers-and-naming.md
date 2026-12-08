@@ -8,6 +8,10 @@
                                                                           └──────────────┘
 ```
 
+This chapter covers the UI layer. What sits below the ViewModel (domain models, repository
+interfaces, use cases, data sources, DTOs, entities) and which model may appear where is in
+[chapter 11](11-layers-and-models.md), [12](12-domain-layer.md) and [13](13-data-layer.md).
+
 ## MVVM-L1 — Unidirectional data flow
 State flows **down** as read-only values. Events flow **up** as lambdas. A composable never
 writes into state it received as a parameter.

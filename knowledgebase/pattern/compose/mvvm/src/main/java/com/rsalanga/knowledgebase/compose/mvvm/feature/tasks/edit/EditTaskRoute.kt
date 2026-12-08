@@ -28,7 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.asString
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.Priority
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
 
 @Immutable
 data class EditTaskActions(

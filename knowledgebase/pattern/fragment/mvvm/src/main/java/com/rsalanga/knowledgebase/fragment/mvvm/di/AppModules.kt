@@ -5,34 +5,45 @@ import androidx.navigation.toRoute
 import com.rsalanga.knowledgebase.fragment.mvvm.catalog.ChapterViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.core.AppDispatchers
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ApplicationScope
-import com.rsalanga.knowledgebase.fragment.mvvm.data.AuthRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
 import com.rsalanga.knowledgebase.fragment.mvvm.data.InMemoryAuthRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.data.InMemoryOrdersRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.InMemoryProfileRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.data.InMemoryReportRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.data.InMemorySearchRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.data.InMemorySettingsRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.OrdersRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.ProfileRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.ReportRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.SearchRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.SettingsRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.feed.FeedRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.data.feed.InMemoryFeedRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.data.label.InMemoryLabelRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.label.LabelRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.messages.UserMessages
+import com.rsalanga.knowledgebase.fragment.mvvm.data.profile.InMemoryProfileRemoteDataSource
+import com.rsalanga.knowledgebase.fragment.mvvm.data.profile.ProfileRemoteDataSource
+import com.rsalanga.knowledgebase.fragment.mvvm.data.profile.ProfileRepositoryImpl
 import com.rsalanga.knowledgebase.fragment.mvvm.data.session.InMemorySessionRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.session.SessionRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.session.SyncService
-import com.rsalanga.knowledgebase.fragment.mvvm.data.store.CartRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.data.session.SyncServiceImpl
 import com.rsalanga.knowledgebase.fragment.mvvm.data.store.InMemoryCartRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.data.store.InMemoryProductRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.data.store.InMemoryPromoRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.store.ProductRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.store.PromoRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.InMemoryTaskRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskRepositoryImpl
+import com.rsalanga.knowledgebase.fragment.mvvm.data.task.local.InMemoryTaskDao
+import com.rsalanga.knowledgebase.fragment.mvvm.data.task.local.TaskDao
+import com.rsalanga.knowledgebase.fragment.mvvm.data.task.mapper.toEntity
+import com.rsalanga.knowledgebase.fragment.mvvm.data.task.remote.InMemoryTaskRemoteDataSource
+import com.rsalanga.knowledgebase.fragment.mvvm.data.task.remote.SeedTaskDtos
+import com.rsalanga.knowledgebase.fragment.mvvm.data.task.remote.TaskRemoteDataSource
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.auth.AuthRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.feed.FeedRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.LabelRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.orders.OrdersRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.profile.ProfileRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.report.ReportRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.search.SearchRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.session.SessionRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.session.SyncService
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.settings.SettingsRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.CartRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.ProductRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.PromoRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.RenameTaskUseCase
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.SaveTaskUseCase
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.account.AccountViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.account.SignInViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.cartbadge.CartBadgeViewModel
@@ -67,22 +78,31 @@ import org.koin.core.scope.Scope
 import org.koin.dsl.module
 
 /**
- * Repositories are singletons: they are the shared source of truth (FMVVM-V4). In-memory data
- * lives in a `MutableStateFlow` inside them.
+ * FMVVM-A1: the only package that sees both `domain/` interfaces and `data/` implementations.
+ * Everything else depends on the interfaces.
+ *
+ * FMVVM-R1: repositories are singletons: they are the shared source of truth (FMVVM-V4). Data
+ * sources are singletons too, and are bound to their interfaces so only repositories get them.
  */
 val dataModule = module {
     // FMVVM-P8: the only place in the app that names real dispatchers.
     single { AppDispatchers(default = Dispatchers.Default, io = Dispatchers.IO) }
     single { ApplicationScope(get()) }
     single { UserMessages() }
-    single { SyncService(get(), get()) }
+    single<SyncService> { SyncServiceImpl(get(), get()) }
 
-    single<TaskRepository> { InMemoryTaskRepository() }
+    // FMVVM-R2 / R3: tasks have a remote and a local source behind one repository.
+    single<TaskRemoteDataSource> { InMemoryTaskRemoteDataSource(get()) }
+    single<TaskDao> { InMemoryTaskDao(initial = SeedTaskDtos.map { it.toEntity() }) }
+    single<TaskRepository> { TaskRepositoryImpl(get(), get()) }
+
+    single<ProfileRemoteDataSource> { InMemoryProfileRemoteDataSource() }
+    single<ProfileRepository> { ProfileRepositoryImpl(get()) }
+
     single<LabelRepository> { InMemoryLabelRepository() }
     single<ProductRepository> { InMemoryProductRepository() }
     single<CartRepository> { InMemoryCartRepository(get()) }
     single<PromoRepository> { InMemoryPromoRepository() }
-    single<ProfileRepository> { InMemoryProfileRepository() }
     single<FeedRepository> { InMemoryFeedRepository() }
     single<OrdersRepository> { InMemoryOrdersRepository() }
     single<SearchRepository> { InMemorySearchRepository() }
@@ -90,6 +110,12 @@ val dataModule = module {
     single<ReportRepository> { InMemoryReportRepository() }
     single<SettingsRepository> { InMemorySettingsRepository() }
     single<SessionRepository> { InMemorySessionRepository(get()) }
+}
+
+/** FMVVM-D7: use cases are stateless, so `factory`: a new, cheap instance per injection. */
+val domainModule = module {
+    factory { SaveTaskUseCase(get()) }
+    factory { RenameTaskUseCase(get()) }
 }
 
 /**
@@ -108,9 +134,11 @@ val viewModelModule = module {
     viewModel { ChapterViewModel(navArgs<ChapterKey>().number) }
 
     viewModel { TaskListViewModel(get(), get(), get()) }
-    viewModel { TaskDetailViewModel(navArgs<TaskDetailKey>().taskId, get(), get()) }
-    viewModel { EditTaskViewModel(navArgs<EditTaskKey>().taskId, get(), get(), get(), get()) }
-    viewModel { RenameTaskViewModel(navArgs<RenameTaskKey>().taskId, get()) }
+    viewModel { TaskDetailViewModel(navArgs<TaskDetailKey>().taskId, get(), get(), get()) }
+    viewModel {
+        EditTaskViewModel(navArgs<EditTaskKey>().taskId, get(), get(), get(), get(), get())
+    }
+    viewModel { RenameTaskViewModel(navArgs<RenameTaskKey>().taskId, get(), get()) }
     viewModel { LabelPickerViewModel(navArgs<LabelPickerKey>().selectedLabelId, get()) }
 
     viewModel { GameViewModel() }

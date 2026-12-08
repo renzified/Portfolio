@@ -34,10 +34,10 @@ import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.fragment.mvvm.R
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
+import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.messages.UserMessages
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.navigateUp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

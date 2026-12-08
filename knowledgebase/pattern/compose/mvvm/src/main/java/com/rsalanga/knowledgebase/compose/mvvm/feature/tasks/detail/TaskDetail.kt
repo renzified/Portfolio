@@ -15,14 +15,18 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.rsalanga.knowledgebase.compose.mvvm.R
+import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
 import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
+import com.rsalanga.knowledgebase.compose.mvvm.core.messages.UserMessages
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.EmptyState
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.FullScreenLoading
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.RuleNote
-import com.rsalanga.knowledgebase.compose.mvvm.data.label.LabelRepository
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.TaskId
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.TaskRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.common.onFailure
+import com.rsalanga.knowledgebase.compose.mvvm.domain.label.LabelRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskRepository
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.list.TaskUi
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.list.toUi
 import kotlinx.coroutines.flow.StateFlow
@@ -49,7 +53,8 @@ sealed interface TaskDetailUiState {
 class TaskDetailViewModel(
     private val taskId: Long,
     private val repository: TaskRepository,
-    labelRepository: LabelRepository
+    labelRepository: LabelRepository,
+    private val userMessages: UserMessages
 ) : ViewModel() {
 
     val uiState: StateFlow<TaskDetailUiState> = combine(
@@ -64,7 +69,12 @@ class TaskDetailViewModel(
     }.stateIn(viewModelScope, WhileUiSubscribed, TaskDetailUiState.Loading)
 
     fun toggleDone() {
-        viewModelScope.launch { repository.toggleDone(TaskId(taskId)) }
+        viewModelScope.launch {
+            // MVVM-D4: a failed write is a value. This screen has no message slot, so it uses
+            // the app queue (MVVM-N6).
+            repository.toggleDone(TaskId(taskId))
+                .onFailure { userMessages.post(UiText.Res(R.string.error_generic)) }
+        }
     }
 }
 

@@ -19,8 +19,8 @@ import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.RuleNote
-import com.rsalanga.knowledgebase.compose.mvvm.data.label.Label
-import com.rsalanga.knowledgebase.compose.mvvm.data.label.LabelRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.label.Label
+import com.rsalanga.knowledgebase.compose.mvvm.domain.label.LabelRepository
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn

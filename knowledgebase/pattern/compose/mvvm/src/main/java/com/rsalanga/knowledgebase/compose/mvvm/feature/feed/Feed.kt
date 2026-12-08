@@ -26,7 +26,7 @@ import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.ErrorState
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.RuleNote
-import com.rsalanga.knowledgebase.compose.mvvm.data.feed.FeedRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.feed.FeedRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.koin.compose.viewmodel.koinViewModel

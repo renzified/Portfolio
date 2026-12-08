@@ -34,7 +34,7 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.asString
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.Priority
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Priority
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.LABEL_PICKED_ID
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.LABEL_PICKED_RESULT
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.LabelPickerKey

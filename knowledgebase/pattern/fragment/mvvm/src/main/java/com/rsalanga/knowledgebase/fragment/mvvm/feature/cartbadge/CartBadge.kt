@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.fragment.mvvm.data.store.CartRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.CartRepository
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn

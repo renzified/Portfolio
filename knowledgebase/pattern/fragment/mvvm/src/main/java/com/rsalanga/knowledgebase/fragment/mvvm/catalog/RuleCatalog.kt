@@ -322,5 +322,70 @@ val RuleCatalog: List<Chapter> = listOf(
                 key = AccountKey
             )
         )
+    ),
+    Chapter(
+        number = 11,
+        title = "Layers and models",
+        demos = listOf(
+            Demo(
+                title = "Tasks: DTO → entity → domain → UI",
+                rules = "A3 A4 A5",
+                description = "TaskDto (wire) and TaskEntity (table) stay in data/; the list VM " +
+                    "only sees Task and maps it to TaskUi.",
+                key = TaskListKey
+            ),
+            Demo(
+                title = "Profile: remote-only DTO",
+                rules = "A6",
+                description = "ProfileDto has first/last name; the domain Profile has one name. " +
+                    "The mapper absorbs the difference.",
+                key = ProfileKey
+            ),
+            Demo(
+                title = "Layer dependency test",
+                rules = "A1 A2",
+                description = "src/test/…/architecture/LayerDependencyTest.kt fails the build " +
+                    "if UI imports data/ or domain imports Android."
+            )
+        )
+    ),
+    Chapter(
+        number = 12,
+        title = "Domain layer",
+        demos = listOf(
+            Demo(
+                title = "Save task use case",
+                rules = "D5 D6 D7",
+                description = "Saving goes through SaveTaskUseCase, which applies the title " +
+                    "rule; reads go straight to the repository.",
+                key = EditTaskKey(taskId = null)
+            ),
+            Demo(
+                title = "Typed errors",
+                rules = "D4",
+                description = "Sign up with taken@example.com: SignUpError.EmailTaken is " +
+                    "mapped to text by the VM with an exhaustive when.",
+                key = SignUpKey
+            )
+        )
+    ),
+    Chapter(
+        number = 13,
+        title = "Data layer",
+        demos = listOf(
+            Demo(
+                title = "Offline-first tasks",
+                rules = "R1 R2 R3 R4",
+                description = "Pull to refresh: every second fetch throws, safeCall turns it " +
+                    "into DataError.Network, and the cached list stays on screen.",
+                key = TaskListKey
+            ),
+            Demo(
+                title = "Mappers and repository tests",
+                rules = "R6 R7",
+                description = "src/test/…/data/task/TaskMappersTest.kt and " +
+                    "TaskRepositoryImplTest.kt"
+            )
+        )
     )
 )

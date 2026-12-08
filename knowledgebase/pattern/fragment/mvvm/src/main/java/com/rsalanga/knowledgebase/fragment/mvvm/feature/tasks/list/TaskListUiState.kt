@@ -1,10 +1,10 @@
 package com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.list
 
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.Priority
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.Task
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskFilter
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Priority
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Task
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskFilter
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
 
 /**
  * FMVVM-M1: exclusive phases are sealed; things shown on top of the content (refreshing,

@@ -2,6 +2,7 @@ package com.rsalanga.knowledgebase.fragment.mvvm
 
 import android.app.Application
 import com.rsalanga.knowledgebase.fragment.mvvm.di.dataModule
+import com.rsalanga.knowledgebase.fragment.mvvm.di.domainModule
 import com.rsalanga.knowledgebase.fragment.mvvm.di.viewModelModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -15,7 +16,7 @@ class MvvmApplication : Application() {
         startKoin {
             androidLogger()
             androidContext(this@MvvmApplication)
-            modules(dataModule, viewModelModule)
+            modules(dataModule, domainModule, viewModelModule)
         }
     }
 }

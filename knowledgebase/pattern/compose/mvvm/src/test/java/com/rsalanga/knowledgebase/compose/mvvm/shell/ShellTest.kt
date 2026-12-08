@@ -1,8 +1,8 @@
 package com.rsalanga.knowledgebase.compose.mvvm.shell
 
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
-import com.rsalanga.knowledgebase.compose.mvvm.data.messages.UserMessages
-import com.rsalanga.knowledgebase.compose.mvvm.data.session.Session
+import com.rsalanga.knowledgebase.compose.mvvm.core.messages.UserMessages
+import com.rsalanga.knowledgebase.compose.mvvm.domain.session.Session
 import com.rsalanga.knowledgebase.compose.mvvm.navigation.AccountKey
 import com.rsalanga.knowledgebase.compose.mvvm.navigation.CatalogKey
 import com.rsalanga.knowledgebase.compose.mvvm.navigation.SignInKey

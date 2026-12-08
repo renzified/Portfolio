@@ -7,8 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.fragment.mvvm.R
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.fragment.mvvm.data.messages.UserMessages
-import com.rsalanga.knowledgebase.fragment.mvvm.data.store.CartRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.CartRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine

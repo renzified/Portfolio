@@ -3,10 +3,10 @@ package com.rsalanga.knowledgebase.compose.mvvm.shell
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.compose.mvvm.data.messages.UserMessage
-import com.rsalanga.knowledgebase.compose.mvvm.data.messages.UserMessages
-import com.rsalanga.knowledgebase.compose.mvvm.data.session.Session
-import com.rsalanga.knowledgebase.compose.mvvm.data.session.SessionRepository
+import com.rsalanga.knowledgebase.compose.mvvm.core.messages.UserMessage
+import com.rsalanga.knowledgebase.compose.mvvm.core.messages.UserMessages
+import com.rsalanga.knowledgebase.compose.mvvm.domain.session.Session
+import com.rsalanga.knowledgebase.compose.mvvm.domain.session.SessionRepository
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn

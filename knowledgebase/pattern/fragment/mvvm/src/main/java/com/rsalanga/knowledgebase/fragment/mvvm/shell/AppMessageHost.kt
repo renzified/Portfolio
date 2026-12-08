@@ -9,8 +9,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessage
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.asString
-import com.rsalanga.knowledgebase.fragment.mvvm.data.messages.UserMessage
 
 /**
  * FMVVM-N6: the one host for app-level messages, in the Activity's ComposeView above the

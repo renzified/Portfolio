@@ -1,15 +1,17 @@
 package com.rsalanga.knowledgebase.compose.mvvm.testing
 
-import com.rsalanga.knowledgebase.compose.mvvm.data.Profile
-import com.rsalanga.knowledgebase.compose.mvvm.data.ProfileRepository
-import com.rsalanga.knowledgebase.compose.mvvm.data.label.Label
-import com.rsalanga.knowledgebase.compose.mvvm.data.label.LabelRepository
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.Task
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.TaskDraft
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.TaskFilter
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.TaskId
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.TaskRepository
-import java.io.IOException
+import com.rsalanga.knowledgebase.compose.mvvm.domain.common.AppResult
+import com.rsalanga.knowledgebase.compose.mvvm.domain.common.DataError
+import com.rsalanga.knowledgebase.compose.mvvm.domain.common.map
+import com.rsalanga.knowledgebase.compose.mvvm.domain.label.Label
+import com.rsalanga.knowledgebase.compose.mvvm.domain.label.LabelRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.profile.Profile
+import com.rsalanga.knowledgebase.compose.mvvm.domain.profile.ProfileRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Task
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskDraft
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
@@ -19,12 +21,15 @@ import kotlinx.coroutines.flow.update
 /**
  * MVVM-T1: hand-written fakes of the repository interfaces, not mocks, so tests drive real
  * flows. Each exposes knobs for the paths the test wants.
+ *
+ * MVVM-D7: use cases are never faked. Tests build the real one around a fake repository
+ * (`SaveTaskUseCase(FakeTaskRepository())`), so the business rule is exercised too.
  */
 class FakeTaskRepository : TaskRepository {
     private val tasks = MutableStateFlow<List<Task>>(emptyList())
 
-    var refreshResult: Result<Unit> = Result.success(Unit)
-    var saveResult: Result<Unit> = Result.success(Unit)
+    var refreshResult: AppResult<Unit, DataError> = AppResult.Success(Unit)
+    var saveResult: AppResult<Unit, DataError> = AppResult.Success(Unit)
 
     /** When set, observeTasks() fails with it — drives the Error phase. */
     var observeError: Throwable? = null
@@ -46,21 +51,24 @@ class FakeTaskRepository : TaskRepository {
     override fun observeTask(id: TaskId): Flow<Task?> =
         tasks.map { list -> list.firstOrNull { it.id == id } }
 
-    override suspend fun refresh(): Result<Unit> = refreshResult
+    override suspend fun refresh(): AppResult<Unit, DataError> = refreshResult
 
-    override suspend fun toggleDone(id: TaskId) {
+    override suspend fun toggleDone(id: TaskId): AppResult<Unit, DataError> {
         tasks.update { list -> list.map { if (it.id == id) it.copy(done = !it.done) else it } }
+        return AppResult.Success(Unit)
     }
 
-    override suspend fun save(draft: TaskDraft): Result<TaskId> {
+    override suspend fun save(draft: TaskDraft): AppResult<TaskId, DataError> {
         savedDrafts += draft
         return saveResult.map { draft.id ?: TaskId(NEW_ID) }
     }
 
-    override suspend fun rename(id: TaskId, title: String): Result<Unit> = Result.success(Unit)
+    override suspend fun rename(id: TaskId, title: String): AppResult<Unit, DataError> =
+        AppResult.Success(Unit)
 
-    override suspend fun delete(id: TaskId) {
+    override suspend fun delete(id: TaskId): AppResult<Unit, DataError> {
         tasks.update { list -> list.filterNot { it.id == id } }
+        return AppResult.Success(Unit)
     }
 
     companion object {
@@ -76,11 +84,11 @@ class FakeLabelRepository(labels: List<Label> = listOf(Label(1, "Home"), Label(2
 }
 
 class FakeProfileRepository : ProfileRepository {
-    var nextResult: Result<Profile> = Result.failure(IOException("offline"))
+    var nextResult: AppResult<Profile, DataError> = AppResult.Failure(DataError.Network)
     var calls = 0
         private set
 
-    override suspend fun loadProfile(): Result<Profile> {
+    override suspend fun loadProfile(): AppResult<Profile, DataError> {
         calls++
         return nextResult
     }

@@ -24,12 +24,14 @@ class MainDispatcherRule(
 
 class FakeTaskRepository : TaskRepository {
     private val tasks = MutableStateFlow<List<Task>>(emptyList())
-    var refreshResult: Result<Unit> = Result.success(Unit)
+    var refreshResult: AppResult<Unit, DataError> = AppResult.Success(Unit)   // FMVVM-D4
     fun emit(list: List<Task>) { tasks.value = list }
     override fun observeTasks(filter: TaskFilter) = tasks.map { it.filter(filter::matches) }
     override suspend fun refresh() = refreshResult
-    override suspend fun toggleDone(id: TaskId) =
+    override suspend fun toggleDone(id: TaskId): AppResult<Unit, DataError> {
         tasks.update { l -> l.map { if (it.id == id) it.copy(done = !it.done) else it } }
+        return AppResult.Success(Unit)
+    }
 }
 ```
 
@@ -56,7 +58,7 @@ class TaskListViewModelTest {
     @Test
     fun `refresh failure shows message and clears after shown`() = runTest {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
-        repo.refreshResult = Result.failure(IOException())
+        repo.refreshResult = AppResult.Failure(DataError.Network)
 
         vm.refresh()
         assertEquals(UiText.Res(R.string.refresh_failed),
@@ -149,3 +151,22 @@ That is also why the graph is a function of `NavController` (`buildAppGraph()`),
   in-memory data, so keep assertions to navigation.
 - `findNavController()` is called only inside lambdas and effects (E5), never in `onCreateView`
   itself, which is what makes it possible to attach the test controller after the view exists.
+
+## FMVVM-T6 — Domain and data are tested without Android (MUST)
+
+Each layer below the ViewModel has its own plain JVM test, with fakes one layer down:
+
+| Under test | Fake | Example |
+|---|---|---|
+| Use case | repository interfaces | [SaveTaskUseCaseTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/domain/task/SaveTaskUseCaseTest.kt) |
+| Repository | data sources (`FakeTaskRemoteDataSource`, in-memory DAO) | [TaskRepositoryImplTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/data/task/TaskRepositoryImplTest.kt) |
+| Mappers | nothing (pure functions) | [TaskMappersTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/data/task/TaskMappersTest.kt) |
+| Layer dependencies (FMVVM-A1) | nothing (reads the sources) | [LayerDependencyTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/architecture/LayerDependencyTest.kt) |
+
+- A ViewModel test uses the **real** use case wrapped around a fake repository
+  (`SaveTaskUseCase(FakeTaskRepository())`), so the business rule runs too. Use cases are never
+  faked (FMVVM-D7).
+- Errors are asserted as values: `assertEquals(AppResult.Failure(DataError.Network), result)`.
+- With Room, DAO tests are instrumented (`src/androidTest`, in-memory database); everything
+  else here stays on the JVM.
+- Fragments are not involved: nothing below the ViewModel knows how the UI is hosted.

@@ -1,6 +1,6 @@
 package com.rsalanga.knowledgebase.fragment.mvvm.navigation
 
-import com.rsalanga.knowledgebase.fragment.mvvm.data.session.Session
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.session.Session
 
 /**
  * FMVVM-N7: maps the session to the destination the app must show, or `null` when the current

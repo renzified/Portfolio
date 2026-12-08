@@ -20,7 +20,8 @@ import com.rsalanga.knowledgebase.compose.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.ErrorState
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.FullScreenLoading
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.RuleNote
-import com.rsalanga.knowledgebase.compose.mvvm.data.ProfileRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.common.fold
+import com.rsalanga.knowledgebase.compose.mvvm.domain.profile.ProfileRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -58,7 +59,7 @@ class ProfileViewModel(private val repository: ProfileRepository) : ViewModel() 
                 emit(
                     repository.loadProfile().fold(
                         onSuccess = { ProfileUiState.Content(ProfileUi(it.name, it.email)) },
-                        onFailure = { ProfileUiState.Error(LoadFailed) }
+                        onFailure = { _ -> ProfileUiState.Error(LoadFailed) }
                     )
                 )
             }

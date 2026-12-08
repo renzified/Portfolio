@@ -27,9 +27,9 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.asPrice
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.Order
-import com.rsalanga.knowledgebase.fragment.mvvm.data.OrderTab
-import com.rsalanga.knowledgebase.fragment.mvvm.data.OrdersRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.orders.Order
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.orders.OrderTab
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.orders.OrdersRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.navigateUp
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.StateFlow

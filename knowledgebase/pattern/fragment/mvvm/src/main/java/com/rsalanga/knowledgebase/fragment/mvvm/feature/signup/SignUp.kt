@@ -35,7 +35,10 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.asString
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.AuthRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.auth.AuthRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.auth.SignUpError
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.onFailure
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.onSuccess
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.navigateUp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -101,7 +104,13 @@ class SignUpViewModel(private val repository: AuthRepository) : ViewModel() {
                     password.clearText()
                     userMessage.value = UiText.Res(R.string.signed_up)
                 }
-                .onFailure { _ -> userMessage.value = UiText.Res(R.string.signup_failed) }
+                .onFailure { error ->
+                    // FMVVM-D4: one case per business outcome, chosen exhaustively.
+                    userMessage.value = when (error) {
+                        SignUpError.EmailTaken -> UiText.Res(R.string.signup_failed)
+                        SignUpError.Network -> UiText.Res(R.string.error_generic)
+                    }
+                }
             isSubmitting.value = false
         }
     }

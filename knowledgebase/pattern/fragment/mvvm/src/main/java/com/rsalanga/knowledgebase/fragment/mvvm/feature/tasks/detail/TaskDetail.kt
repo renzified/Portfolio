@@ -21,15 +21,19 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.fragment.findNavController
+import com.rsalanga.knowledgebase.fragment.mvvm.R
+import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
+import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.EmptyState
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.FullScreenLoading
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.label.LabelRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskId
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.onFailure
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.LabelRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.list.TaskUi
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.list.toUi
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.EditTaskKey
@@ -61,7 +65,8 @@ class TaskDetailViewModel(
     /** Public: the Fragment needs it to open the editor for this task (FMVVM-N1). */
     val taskId: Long,
     private val repository: TaskRepository,
-    labelRepository: LabelRepository
+    labelRepository: LabelRepository,
+    private val userMessages: UserMessages
 ) : ViewModel() {
 
     val uiState: StateFlow<TaskDetailUiState> = combine(
@@ -76,7 +81,12 @@ class TaskDetailViewModel(
     }.stateIn(viewModelScope, WhileUiSubscribed, TaskDetailUiState.Loading)
 
     fun toggleDone() {
-        viewModelScope.launch { repository.toggleDone(TaskId(taskId)) }
+        viewModelScope.launch {
+            // FMVVM-D4: a failed write is a value. This screen has no message slot, so it uses
+            // the app queue (FMVVM-N6).
+            repository.toggleDone(TaskId(taskId))
+                .onFailure { userMessages.post(UiText.Res(R.string.error_generic)) }
+        }
     }
 }
 

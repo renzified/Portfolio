@@ -1,10 +1,10 @@
 package com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.list
 
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.Priority
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.Task
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.TaskFilter
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Task
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
 
 /**
  * MVVM-M1: exclusive phases are sealed; things shown on top of the content (refreshing,

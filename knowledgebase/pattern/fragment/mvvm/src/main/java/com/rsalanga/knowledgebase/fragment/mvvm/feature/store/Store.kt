@@ -27,8 +27,8 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.asPrice
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.store.CartRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.store.ProductRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.CartRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.ProductRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.cartbadge.CartBadge
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.cartbadge.CartBadgeViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.CheckoutKey

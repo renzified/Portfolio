@@ -3,8 +3,10 @@ package com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.list
 import androidx.lifecycle.SavedStateHandle
 import com.rsalanga.knowledgebase.fragment.mvvm.R
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskFilter
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.AppResult
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.DataError
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskFilter
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
 import com.rsalanga.knowledgebase.fragment.mvvm.testing.FakeLabelRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.testing.FakeTaskRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.testing.MainDispatcherRule
@@ -74,7 +76,7 @@ class TaskListViewModelTest {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             viewModel.uiState.collect {}
         }
-        repository.refreshResult = Result.failure(IOException())
+        repository.refreshResult = AppResult.Failure(DataError.Network)
 
         viewModel.refresh()
         // FMVVM-E3: the outcome is plain data in the state.

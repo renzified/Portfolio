@@ -28,8 +28,8 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.label.Label
-import com.rsalanga.knowledgebase.fragment.mvvm.data.label.LabelRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.Label
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.LabelRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.LABEL_PICKED_ID
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.LABEL_PICKED_RESULT
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.navigateUp

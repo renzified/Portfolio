@@ -24,8 +24,8 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.ErrorState
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.FullScreenLoading
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.asString
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskFilter
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskFilter
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.list.components.TaskListContent
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.EditTaskKey
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.RenameTaskKey

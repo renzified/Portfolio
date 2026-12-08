@@ -2,8 +2,11 @@ package com.rsalanga.knowledgebase.compose.mvvm.feature.checkout
 
 import com.rsalanga.knowledgebase.compose.mvvm.R
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
-import com.rsalanga.knowledgebase.compose.mvvm.data.store.Discount
-import com.rsalanga.knowledgebase.compose.mvvm.data.store.PromoRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.common.onFailure
+import com.rsalanga.knowledgebase.compose.mvvm.domain.common.onSuccess
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.Discount
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.PromoError
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.PromoRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,10 +37,12 @@ class PromoCodeController(
         scope.launch {
             promoRepository.validate(code)
                 .onSuccess { discount -> _state.value = PromoState(applied = discount) }
-                .onFailure { _ ->
-                    _state.update {
-                        it.copy(isApplying = false, error = UiText.Res(R.string.promo_invalid))
+                .onFailure { error ->
+                    val message = when (error) {
+                        PromoError.UnknownCode -> R.string.promo_invalid
+                        PromoError.Network -> R.string.error_generic
                     }
+                    _state.update { it.copy(isApplying = false, error = UiText.Res(message)) }
                 }
         }
     }

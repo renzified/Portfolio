@@ -17,8 +17,8 @@ import com.rsalanga.knowledgebase.compose.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.ErrorState
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.FullScreenLoading
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.asString
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.TaskFilter
-import com.rsalanga.knowledgebase.compose.mvvm.data.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.list.components.TaskListContent
 import org.koin.compose.viewmodel.koinViewModel
 

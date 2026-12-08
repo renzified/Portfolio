@@ -24,9 +24,9 @@ import com.rsalanga.knowledgebase.compose.mvvm.core.ui.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.RuleNote
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.asPrice
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.asString
-import com.rsalanga.knowledgebase.compose.mvvm.data.store.CartLine
-import com.rsalanga.knowledgebase.compose.mvvm.data.store.CartRepository
-import com.rsalanga.knowledgebase.compose.mvvm.data.store.PromoRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.CartLine
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.CartRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.PromoRepository
 import com.rsalanga.knowledgebase.compose.mvvm.feature.cartbadge.CartBadge
 import com.rsalanga.knowledgebase.compose.mvvm.feature.cartbadge.CartBadgeViewModel
 import kotlinx.coroutines.flow.StateFlow

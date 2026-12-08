@@ -11,12 +11,16 @@ import androidx.lifecycle.viewmodel.compose.saveable
 import com.rsalanga.knowledgebase.fragment.mvvm.R
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.fragment.mvvm.data.label.LabelRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.data.messages.UserMessages
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.Priority
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskDraft
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskId
-import com.rsalanga.knowledgebase.fragment.mvvm.data.task.TaskRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.onFailure
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.onSuccess
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.LabelRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Priority
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.SaveTaskUseCase
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskDraft
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskError
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -55,7 +59,10 @@ data class EditTaskUiState(
  */
 class EditTaskViewModel(
     private val taskId: Long?,
+    // FMVVM-D5: reads go straight to the repository (nothing to add); the write goes through
+    // the use case, because saving has a business rule.
     private val repository: TaskRepository,
+    private val saveTask: SaveTaskUseCase,
     labelRepository: LabelRepository,
     private val userMessages: UserMessages,
     private val savedStateHandle: SavedStateHandle
@@ -131,15 +138,18 @@ class EditTaskViewModel(
         )
         outcomes.update { it.copy(isSaving = true) } // FMVVM-C2
         viewModelScope.launch {
-            repository.save(draft)
+            saveTask(draft)
                 .onSuccess { _ ->
                     userMessages.post(UiText.Res(R.string.task_saved)) // FMVVM-N6
                     outcomes.update { it.copy(isSaving = false, navigateBack = true) }
                 }
-                .onFailure { _ ->
-                    outcomes.update {
-                        it.copy(isSaving = false, userMessage = UiText.Res(R.string.save_failed))
+                .onFailure { error ->
+                    // FMVVM-D4: exhaustive over the typed error; the VM picks the text (FMVVM-M5).
+                    val message = when (error) {
+                        TaskError.EmptyTitle -> R.string.rename_failed
+                        is TaskError.Data -> R.string.save_failed
                     }
+                    outcomes.update { it.copy(isSaving = false, userMessage = UiText.Res(message)) }
                 }
         }
     }

@@ -1,8 +1,8 @@
 package com.rsalanga.knowledgebase.fragment.mvvm.shell
 
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
-import com.rsalanga.knowledgebase.fragment.mvvm.data.messages.UserMessages
-import com.rsalanga.knowledgebase.fragment.mvvm.data.session.Session
+import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.session.Session
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.CatalogKey
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.SignInKey
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.sessionRedirect
