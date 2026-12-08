@@ -16,7 +16,8 @@ import androidx.compose.ui.graphics.toArgb
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // TODO: why should we call it before super.onCreate? is there a reason? some calls it before some calls it after i dont know whats the reason
+        // TODO: why should we call it before super.onCreate? is there a reason?
+        //  some calls it before some calls it after i dont know whats the reason
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.auto(
                 lightScrim = Color.Transparent.toArgb(),
