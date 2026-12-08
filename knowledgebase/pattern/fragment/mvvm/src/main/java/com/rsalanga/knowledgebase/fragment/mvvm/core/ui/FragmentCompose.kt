@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.Fragment
 import androidx.fragment.compose.content
+import com.rsalanga.knowledgebase.fragment.mvvm.core.designsystem.theme.MvvmTheme
 
 /**
  * FMVVM-F1: the only way a Fragment shows Compose UI. Return it from `onCreateView`.

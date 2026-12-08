@@ -9,6 +9,7 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Priority
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskFilter
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.common.TaskUi
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule

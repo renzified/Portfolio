@@ -4,51 +4,21 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.fragment.findNavController
-import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.DemoScaffold
-import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.ErrorState
-import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.FullScreenLoading
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.asString
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.composeScreen
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskFilter
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
-import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.list.components.TaskListContent
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.EditTaskKey
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.RenameTaskKey
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.TaskDetailKey
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.navigateUp
 import org.koin.androidx.viewmodel.ext.android.viewModel
-
-/**
- * FMVVM-E2: more than six actions → one stable holder instead of a long lambda list (and
- * instead of an MVI-style Action sealed class).
- */
-@Suppress("LongParameterList") // A holder of lambdas is the point of this class.
-@Immutable
-data class TaskListActions(
-    val onTaskClick: (TaskId) -> Unit,
-    val onAddClick: () -> Unit,
-    val onToggleDone: (TaskId) -> Unit,
-    val onDelete: (TaskId) -> Unit,
-    val onRename: (TaskId) -> Unit,
-    val onFilterSelect: (TaskFilter) -> Unit,
-    val onRefreshClick: () -> Unit,
-    val onRetryClick: () -> Unit
-)
 
 /**
  * FMVVM-L1: state flows down into TaskListScreen as a value; events flow up as the lambdas below.
@@ -103,36 +73,5 @@ class TaskListFragment : Fragment() {
             snackbarHostState = snackbarHostState,
             onBack = { navigateUp() }
         )
-    }
-}
-
-/**
- * FMVVM-L2 / L3: the stateless half. State + lambdas only — no ViewModel, no Flow, no
- * repository. Previewable (TaskListPreviews.kt) and testable without a VM (FMVVM-T4).
- */
-@Composable
-fun TaskListScreen(
-    state: TaskListUiState,
-    actions: TaskListActions,
-    snackbarHostState: SnackbarHostState,
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    DemoScaffold(
-        title = "Tasks",
-        onBack = onBack,
-        modifier = modifier,
-        snackbarHostState = snackbarHostState,
-        floatingActionButton = {
-            ExtendedFloatingActionButton(onClick = actions.onAddClick) { Text("New task") }
-        }
-    ) { padding ->
-        Box(Modifier.padding(padding).fillMaxSize()) {
-            when (state) {
-                TaskListUiState.Loading -> FullScreenLoading()
-                is TaskListUiState.Error -> ErrorState(state.message, actions.onRetryClick)
-                is TaskListUiState.Content -> TaskListContent(state, actions)
-            }
-        }
     }
 }

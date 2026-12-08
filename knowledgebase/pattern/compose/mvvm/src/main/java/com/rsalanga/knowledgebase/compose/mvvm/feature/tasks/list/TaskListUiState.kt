@@ -1,10 +1,8 @@
 package com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.list
 
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Task
 import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.common.TaskUi
 
 /**
  * MVVM-M1: exclusive phases are sealed; things shown on top of the content (refreshing,
@@ -28,24 +26,3 @@ sealed interface TaskListUiState {
         val isEmpty: Boolean get() = tasks.isEmpty()
     }
 }
-
-/**
- * MVVM-M6: the row needs the label *name*, which the domain [Task] doesn't have, so the VM maps
- * domain → UI model.
- * MVVM-M8: [priority] is meaning, not a colour. The row picks the colour.
- */
-data class TaskUi(
-    val id: TaskId,
-    val title: String,
-    val done: Boolean,
-    val priority: Priority,
-    val labelName: String?
-)
-
-fun Task.toUi(labelNames: Map<Long, String>): TaskUi = TaskUi(
-    id = id,
-    title = title,
-    done = done,
-    priority = priority,
-    labelName = labelId?.let(labelNames::get)
-)

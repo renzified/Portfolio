@@ -14,6 +14,7 @@ import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Task
 import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
 import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
 import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskRepository
+import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.common.toUi
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

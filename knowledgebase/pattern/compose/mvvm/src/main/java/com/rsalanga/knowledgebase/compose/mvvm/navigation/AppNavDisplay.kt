@@ -16,11 +16,10 @@ import androidx.navigation3.runtime.result.ResultEffect
 import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.ui.NavDisplay
-import com.rsalanga.knowledgebase.compose.mvvm.catalog.CatalogRoute
-import com.rsalanga.knowledgebase.compose.mvvm.catalog.ChapterRoute
-import com.rsalanga.knowledgebase.compose.mvvm.core.ui.EmptyState
+import com.rsalanga.knowledgebase.compose.mvvm.catalog.chapter.ChapterRoute
+import com.rsalanga.knowledgebase.compose.mvvm.catalog.home.CatalogRoute
+import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.EmptyState
 import com.rsalanga.knowledgebase.compose.mvvm.feature.account.AccountRoute
-import com.rsalanga.knowledgebase.compose.mvvm.feature.account.SignInRoute
 import com.rsalanga.knowledgebase.compose.mvvm.feature.checkout.CheckoutRoute
 import com.rsalanga.knowledgebase.compose.mvvm.feature.checkoutflow.CheckoutFlowRoute
 import com.rsalanga.knowledgebase.compose.mvvm.feature.editor.NoteEditorRoute
@@ -32,6 +31,7 @@ import com.rsalanga.knowledgebase.compose.mvvm.feature.orders.OrdersRoute
 import com.rsalanga.knowledgebase.compose.mvvm.feature.profile.ProfileRoute
 import com.rsalanga.knowledgebase.compose.mvvm.feature.report.ReportRoute
 import com.rsalanga.knowledgebase.compose.mvvm.feature.search.SearchRoute
+import com.rsalanga.knowledgebase.compose.mvvm.feature.signin.SignInRoute
 import com.rsalanga.knowledgebase.compose.mvvm.feature.signup.SignUpRoute
 import com.rsalanga.knowledgebase.compose.mvvm.feature.store.StoreRoute
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.detail.TaskDetailRoute

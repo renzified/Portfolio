@@ -31,21 +31,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** A form: no exclusive phases after load, so a flat data class is right (FMVVM-M1). */
-data class EditTaskUiState(
-    val isNew: Boolean = true,
-    val selectedLabelId: Long? = null,
-    val labelName: String? = null,
-    val priority: Priority = Priority.Normal,
-    val canSave: Boolean = false,
-    val isSaving: Boolean = false,
-    val hasPhoto: Boolean = false,
-    // FMVVM-E3: one-off outcomes are state; each has an `xHandled()`/`messageShown()` callback.
-    val navigateBack: Boolean = false,
-    val requestCameraPermission: Boolean = false,
-    val userMessage: UiText? = null
-)
-
 /**
  * Chapter 7 in one screen:
  * - E3: save → `navigateBack = true` / `userMessage`, cleared by the Fragment's callbacks.

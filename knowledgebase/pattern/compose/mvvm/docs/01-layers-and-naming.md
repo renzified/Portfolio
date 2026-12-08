@@ -145,10 +145,15 @@ Libraries this module needs for the rules in this knowledgebase (add to `libs.ve
 ## Folder layout (per feature)
 ```
 feature/tasks/
+├── common/TaskUi.kt              ← UI model shared by list and detail
 ├── list/
+│   ├── TaskListRoute.kt          ← Route only
+│   ├── TaskListScreen.kt         ← Screen + TaskListActions
+│   ├── TaskListUiState.kt        ← UiState (+ UI models only this destination uses)
 │   ├── TaskListViewModel.kt
-│   ├── TaskListUiState.kt        ← UiState + UI models (TaskUi)
-│   ├── TaskListRoute.kt          ← Route + Screen
-│   └── components/               ← stateless pieces (TaskRow, EmptyState…)
+│   ├── TaskListPreviews.kt
+│   └── components/               ← stateless pieces only this destination uses
 └── detail/ ...
 ```
+The full rules (files per role, where shared components and UI models go, when to write an
+`XUi`) are in [chapter 14](14-presentation-structure.md).

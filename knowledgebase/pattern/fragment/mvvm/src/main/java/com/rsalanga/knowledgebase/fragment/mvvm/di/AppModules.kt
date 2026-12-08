@@ -2,7 +2,7 @@ package com.rsalanga.knowledgebase.fragment.mvvm.di
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.navigation.toRoute
-import com.rsalanga.knowledgebase.fragment.mvvm.catalog.ChapterViewModel
+import com.rsalanga.knowledgebase.fragment.mvvm.catalog.chapter.ChapterViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.core.AppDispatchers
 import com.rsalanga.knowledgebase.fragment.mvvm.core.ApplicationScope
 import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
@@ -45,11 +45,9 @@ import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.RenameTaskUseCase
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.SaveTaskUseCase
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.account.AccountViewModel
-import com.rsalanga.knowledgebase.fragment.mvvm.feature.account.SignInViewModel
-import com.rsalanga.knowledgebase.fragment.mvvm.feature.cartbadge.CartBadgeViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkout.CheckoutViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkoutflow.CheckoutFlowViewModel
-import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkoutflow.PaymentViewModel
+import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkoutflow.payment.PaymentViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.editor.NoteEditorViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.feed.FeedViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.game.snapshot.LiveGameViewModel
@@ -59,6 +57,8 @@ import com.rsalanga.knowledgebase.fragment.mvvm.feature.orders.OrdersViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.profile.ProfileViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.report.ReportViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.search.SearchViewModel
+import com.rsalanga.knowledgebase.fragment.mvvm.feature.section.cartbadge.CartBadgeViewModel
+import com.rsalanga.knowledgebase.fragment.mvvm.feature.signin.SignInViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.signup.SignUpViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.store.StoreViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.detail.TaskDetailViewModel

@@ -114,10 +114,14 @@ fun UiText.asString(): String = when (this) {
 - Server-provided messages: `UiText.Raw`.
 
 ## FMVVM-M6 — UI models vs domain models (SHOULD)
-- If the screen needs a different shape (formatted parts, flattened relations, selection flag), map
-  domain → `XUi` in the VM (`fun Task.toUi(selected: Boolean) = TaskUi(…)`).
-- If the domain model is immutable and already the right shape, using it directly is fine.
-- Never put DTOs / entities (Retrofit, Room) into UiState.
+- If the screen needs a different shape (data combined from several sources, a per-item flag
+  such as selection, a restructured list), map domain → `XUi` in the VM
+  (`fun Task.toUi(labelNames: Map<Long, String>) = TaskUi(…)`).
+- If the domain model is immutable and already the right shape, use it directly. No 1:1 copies.
+- Never put DTOs / entities (Retrofit, Room) into UiState (FMVVM-A4).
+
+The exact criteria and where each model lives are in
+[chapter 14](14-presentation-structure.md) (FMVVM-U5, U6).
 
 ## FMVVM-M7 — Always a real initial value (MUST)
 `StateFlow<XUiState>` with a meaningful default (`Loading`, empty form). Never `StateFlow<XUiState?>`

@@ -371,5 +371,31 @@ val RuleCatalog: List<Chapter> = listOf(
                     "TaskRepositoryImplTest.kt"
             )
         )
+    ),
+    Chapter(
+        number = 14,
+        title = "Presentation structure",
+        demos = listOf(
+            Demo(
+                title = "Tasks: one file per role",
+                rules = "U1 U2 U3 U5",
+                description = "feature/tasks/list has Route, Screen, UiState, ViewModel, " +
+                    "Previews and components/ as separate files. TaskUi is in tasks/common.",
+                key = TaskListKey
+            ),
+            Demo(
+                title = "Domain model vs XUi",
+                rules = "U6",
+                description = "Profile puts the domain Profile in its UiState (same shape). " +
+                    "Store wraps Product in ProductUi because it adds the cart quantity.",
+                key = StoreKey
+            ),
+            Demo(
+                title = "Structure test",
+                rules = "U2 U4 U7",
+                description = "src/test/…/architecture/PresentationStructureTest.kt fails the " +
+                    "build on misnamed files or sibling-destination imports."
+            )
+        )
     )
 )

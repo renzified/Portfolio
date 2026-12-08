@@ -179,8 +179,7 @@ val title: TextFieldState = savedStateHandle.saveable(
 
 ```kotlin
 class FeedViewModel(repository: FeedRepository) : ViewModel() {
-    val posts: Flow<PagingData<PostUi>> = repository.pagedPosts()
-        .map { page -> page.map { it.toUi() } }
+    val posts: Flow<PagingData<Post>> = repository.pagedPosts()   // map { it.toUi() } if U6 says so
         .cachedIn(viewModelScope)                       // MUST: survives rotation, single upstream
 
     val uiState: StateFlow<FeedUiState> = …            // everything else (header, filters)
