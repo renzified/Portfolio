@@ -26,6 +26,9 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
                     compilerOptions {
                         jvmTarget.set(JvmTarget.fromTarget(AndroidConfig.JVM_TARGET.toString()))
                     }
+                    // JVM tests: commonTest runs here too, so `./gradlew test` covers it without
+                    // an iOS simulator. JVM-only tests (java.io.File) go in src/androidHostTest.
+                    withHostTest {}
                     // Instrumented tests live in src/androidDeviceTest.
                     withDeviceTest {
                         instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -34,6 +37,13 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
 
                 iosArm64()
                 iosSimulatorArm64()
+            }
+
+            // KMP has no `test` task, so CI's `./gradlew test` would skip this module.
+            tasks.register("test") {
+                group = "verification"
+                description = "Runs the JVM host tests (commonTest + androidHostTest)."
+                dependsOn("testAndroidHostTest")
             }
 
             dependencies {

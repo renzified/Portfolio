@@ -1,6 +1,5 @@
 package com.rsalanga.roadmap.shared.domain.plan.model
 
-import kotlin.jvm.JvmInline
 import kotlin.time.Duration
 
 data class Plan(
@@ -8,8 +7,4 @@ data class Plan(
     val name: String,
     val occurrence: Occurrence,
     val commitmentPerOccurrence: Duration
-) {
-
-    @JvmInline
-    value class PlanId(val value: Long)
-}
+)

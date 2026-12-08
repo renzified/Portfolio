@@ -1,28 +1,25 @@
 package com.rsalanga.roadmap.shared.domain.plan.repository
 
 import com.rsalanga.roadmap.shared.domain.common.AppResult
-import com.rsalanga.roadmap.shared.domain.common.DomainError
-import com.rsalanga.roadmap.shared.domain.plan.model.CreatePlan
+import com.rsalanga.roadmap.shared.domain.common.DataError
 import com.rsalanga.roadmap.shared.domain.plan.model.Plan
+import com.rsalanga.roadmap.shared.domain.plan.model.PlanDraft
+import com.rsalanga.roadmap.shared.domain.plan.model.PlanError
+import com.rsalanga.roadmap.shared.domain.plan.model.PlanId
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * MVVM-D3: reads are `observeX(): Flow`, writes are `suspend` and return a typed [AppResult].
+ * The implementation lives in `:roadmap:shared:data`.
+ */
 interface PlanRepository {
 
-    fun observe(): Flow<List<Plan>>
+    fun observePlans(): Flow<List<Plan>>
 
     /** Emits `null` when the plan does not exist or has been deleted. */
-    fun observeBy(id: Plan.PlanId): Flow<Plan?>
+    fun observePlan(id: PlanId): Flow<Plan?>
 
-    suspend fun save(item: CreatePlan): AppResult<Plan.PlanId, SaveError>
+    suspend fun save(draft: PlanDraft): AppResult<PlanId, DataError>
 
-    suspend fun deleteBy(id: Plan.PlanId): AppResult<Unit, DeleteError>
-
-    enum class SaveError : DomainError {
-        DATABASE_ERROR
-    }
-
-    enum class DeleteError : DomainError {
-        DATABASE_ERROR,
-        ALREADY_DELETED
-    }
+    suspend fun delete(id: PlanId): AppResult<Unit, PlanError>
 }

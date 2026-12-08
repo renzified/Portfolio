@@ -2,7 +2,7 @@ package com.rsalanga.roadmap.shared.data.di
 
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.rsalanga.roadmap.shared.data.local.database.AppDatabase
+import com.rsalanga.roadmap.shared.data.plan.local.AppDatabase
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 

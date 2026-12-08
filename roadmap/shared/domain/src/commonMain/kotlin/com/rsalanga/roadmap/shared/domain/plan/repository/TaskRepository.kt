@@ -1,34 +1,22 @@
 package com.rsalanga.roadmap.shared.domain.plan.repository
 
 import com.rsalanga.roadmap.shared.domain.common.AppResult
-import com.rsalanga.roadmap.shared.domain.common.DomainError
-import com.rsalanga.roadmap.shared.domain.plan.model.CreateTask
+import com.rsalanga.roadmap.shared.domain.common.DataError
+import com.rsalanga.roadmap.shared.domain.plan.model.PlanError
 import com.rsalanga.roadmap.shared.domain.plan.model.Task
+import com.rsalanga.roadmap.shared.domain.plan.model.TaskDraft
+import com.rsalanga.roadmap.shared.domain.plan.model.TaskId
 import com.rsalanga.roadmap.shared.domain.plan.model.TaskStatus
-import com.rsalanga.roadmap.shared.domain.plan.model.Topic
+import com.rsalanga.roadmap.shared.domain.plan.model.TopicId
 import kotlinx.coroutines.flow.Flow
 
 interface TaskRepository {
 
-    fun observeBy(topicId: Topic.TopicId): Flow<List<Task>>
+    fun observeTasks(topicId: TopicId): Flow<List<Task>>
 
-    suspend fun save(item: CreateTask): AppResult<Task.TaskId, SaveError>
+    suspend fun save(draft: TaskDraft): AppResult<TaskId, DataError>
 
-    suspend fun updateStatus(id: Task.TaskId, status: TaskStatus): AppResult<Unit, UpdateError>
+    suspend fun updateStatus(id: TaskId, status: TaskStatus): AppResult<Unit, PlanError>
 
-    suspend fun deleteBy(id: Task.TaskId): AppResult<Unit, DeleteError>
-
-    enum class SaveError : DomainError {
-        DATABASE_ERROR
-    }
-
-    enum class UpdateError : DomainError {
-        DATABASE_ERROR,
-        NOT_FOUND
-    }
-
-    enum class DeleteError : DomainError {
-        DATABASE_ERROR,
-        ALREADY_DELETED
-    }
+    suspend fun delete(id: TaskId): AppResult<Unit, PlanError>
 }

@@ -9,8 +9,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.rsalanga.roadmap.pages.home.HomeScreen
-import com.rsalanga.roadmap.ui.RoadmapTheme
+import com.rsalanga.roadmap.core.designsystem.theme.RoadmapTheme
+import com.rsalanga.roadmap.shell.AppRoot
 
 class MainActivity : ComponentActivity() {
 
@@ -36,7 +36,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             RoadmapTheme {
-                HomeScreen()
+                AppRoot()
             }
         }
     }
