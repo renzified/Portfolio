@@ -13,7 +13,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.fragment.NavHostFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.core.designsystem.theme.MvvmTheme
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.session.Session
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.session.model.Session
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.SignInKey
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.buildAppGraph
 import com.rsalanga.knowledgebase.fragment.mvvm.navigation.sessionRedirect

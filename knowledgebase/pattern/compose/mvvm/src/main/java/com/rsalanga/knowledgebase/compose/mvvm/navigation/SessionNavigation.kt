@@ -1,7 +1,7 @@
 package com.rsalanga.knowledgebase.compose.mvvm.navigation
 
 import androidx.navigation3.runtime.NavKey
-import com.rsalanga.knowledgebase.compose.mvvm.domain.session.Session
+import com.rsalanga.knowledgebase.compose.mvvm.domain.session.model.Session
 
 /**
  * MVVM-N7: maps the session to the back stack it requires, or `null` when [current] is already

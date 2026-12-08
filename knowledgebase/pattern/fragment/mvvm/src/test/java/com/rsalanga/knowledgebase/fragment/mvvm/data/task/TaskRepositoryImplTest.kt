@@ -5,10 +5,10 @@ import com.rsalanga.knowledgebase.fragment.mvvm.data.task.remote.TaskDto
 import com.rsalanga.knowledgebase.fragment.mvvm.data.task.remote.TaskRemoteDataSource
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.AppResult
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.DataError
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Priority
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskDraft
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskFilter
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.Priority
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskDraft
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskFilter
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskId
 import java.io.IOException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest

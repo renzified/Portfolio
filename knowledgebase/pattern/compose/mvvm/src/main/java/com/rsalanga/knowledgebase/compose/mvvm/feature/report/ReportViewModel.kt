@@ -6,8 +6,8 @@ import com.rsalanga.knowledgebase.compose.mvvm.R
 import com.rsalanga.knowledgebase.compose.mvvm.core.AppDispatchers
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
 import com.rsalanga.knowledgebase.compose.mvvm.core.suspendRunCatching
-import com.rsalanga.knowledgebase.compose.mvvm.domain.report.ReportRepository
-import com.rsalanga.knowledgebase.compose.mvvm.domain.report.ReportRow
+import com.rsalanga.knowledgebase.compose.mvvm.domain.report.model.ReportRow
+import com.rsalanga.knowledgebase.compose.mvvm.domain.report.repository.ReportRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

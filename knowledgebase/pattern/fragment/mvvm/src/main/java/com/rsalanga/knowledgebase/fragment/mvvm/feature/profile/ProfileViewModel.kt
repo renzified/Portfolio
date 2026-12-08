@@ -7,7 +7,7 @@ import com.rsalanga.knowledgebase.fragment.mvvm.R
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.fold
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.profile.ProfileRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.profile.repository.ProfileRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

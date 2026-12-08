@@ -125,7 +125,7 @@ in its constructor. What a key may contain: see 10 – FMVVM-N1.
 ```kotlin
 @Serializable data class TaskDetailKey(val taskId: Long)
 
-// di/AppModules.kt
+// di/ViewModelModule.kt
 private inline fun <reified K : Any> Scope.navArgs(): K = get<SavedStateHandle>().toRoute<K>()
 
 viewModel { TaskDetailViewModel(navArgs<TaskDetailKey>().taskId, get(), get()) }

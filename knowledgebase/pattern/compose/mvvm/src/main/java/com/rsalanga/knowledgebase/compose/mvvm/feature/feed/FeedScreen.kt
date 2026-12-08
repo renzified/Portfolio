@@ -20,7 +20,7 @@ import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.ErrorState
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.RuleNote
-import com.rsalanga.knowledgebase.compose.mvvm.domain.feed.Post
+import com.rsalanga.knowledgebase.compose.mvvm.domain.feed.model.Post
 
 @Composable
 fun FeedScreen(posts: LazyPagingItems<Post>, onBack: () -> Unit, modifier: Modifier = Modifier) {

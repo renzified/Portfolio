@@ -2,12 +2,13 @@ package com.rsalanga.knowledgebase.compose.mvvm.data.task.mapper
 
 import com.rsalanga.knowledgebase.compose.mvvm.data.task.local.TaskEntity
 import com.rsalanga.knowledgebase.compose.mvvm.data.task.remote.TaskDto
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Task
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskDraft
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.Priority
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.Task
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskDraft
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskId
 
 /**
+ * MVVM-O5: every conversion of the area, in one file under `mapper/`.
  * MVVM-A5 / R7: mappers live in the data layer, next to the data models they translate. They
  * are pure extension functions (no I/O, no injected state), so they are tested with plain
  * asserts (`TaskMappersTest`).

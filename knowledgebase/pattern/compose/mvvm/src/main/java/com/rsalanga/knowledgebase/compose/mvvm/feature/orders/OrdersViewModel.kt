@@ -4,8 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.OrderTab
-import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.OrdersRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.model.OrderTab
+import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.repository.OrdersRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flatMapLatest

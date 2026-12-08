@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.rsalanga.knowledgebase.compose.mvvm.domain.feed.FeedRepository
-import com.rsalanga.knowledgebase.compose.mvvm.domain.feed.Post
+import com.rsalanga.knowledgebase.compose.mvvm.domain.feed.model.Post
+import com.rsalanga.knowledgebase.compose.mvvm.domain.feed.repository.FeedRepository
 import kotlinx.coroutines.flow.Flow
 
 /**

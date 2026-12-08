@@ -9,10 +9,10 @@ import com.rsalanga.knowledgebase.fragment.mvvm.R
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.fold
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.RenameTaskUseCase
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskError
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskError
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.repository.TaskRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.usecase.RenameTaskUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine

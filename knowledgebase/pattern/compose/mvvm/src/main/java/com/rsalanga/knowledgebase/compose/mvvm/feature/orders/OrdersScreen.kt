@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.RuleNote
 import com.rsalanga.knowledgebase.compose.mvvm.core.ui.asPrice
-import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.OrderTab
+import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.model.OrderTab
 
 @Composable
 fun OrdersScreen(

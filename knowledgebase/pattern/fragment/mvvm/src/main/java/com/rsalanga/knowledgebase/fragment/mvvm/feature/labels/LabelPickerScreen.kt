@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
 import com.rsalanga.knowledgebase.fragment.mvvm.core.designsystem.component.DemoScaffold
 import com.rsalanga.knowledgebase.fragment.mvvm.core.designsystem.component.RuleNote
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.Label
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.model.Label
 
 @Composable
 fun LabelPickerScreen(

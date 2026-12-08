@@ -1,8 +1,8 @@
 package com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.common
 
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Priority
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Task
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.Priority
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.Task
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskId
 
 /**
  * FMVVM-M6: the row needs the label *name*, which the domain [Task] doesn't have, so the VM maps

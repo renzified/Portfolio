@@ -3,7 +3,7 @@ package com.rsalanga.knowledgebase.fragment.mvvm.feature.section.cartbadge
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.CartRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.repository.CartRepository
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn

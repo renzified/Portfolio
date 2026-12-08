@@ -5,7 +5,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.LabelRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.repository.LabelRepository
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn

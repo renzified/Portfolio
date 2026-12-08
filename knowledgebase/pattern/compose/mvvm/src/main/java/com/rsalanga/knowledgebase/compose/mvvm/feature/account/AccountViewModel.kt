@@ -3,9 +3,9 @@ package com.rsalanga.knowledgebase.compose.mvvm.feature.account
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.compose.mvvm.domain.session.Session
-import com.rsalanga.knowledgebase.compose.mvvm.domain.session.SessionRepository
-import com.rsalanga.knowledgebase.compose.mvvm.domain.session.SyncService
+import com.rsalanga.knowledgebase.compose.mvvm.domain.session.model.Session
+import com.rsalanga.knowledgebase.compose.mvvm.domain.session.repository.SessionRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.session.repository.SyncService
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn

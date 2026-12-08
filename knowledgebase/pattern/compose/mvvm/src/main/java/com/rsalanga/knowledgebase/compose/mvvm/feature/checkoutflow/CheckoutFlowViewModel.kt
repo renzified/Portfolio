@@ -8,7 +8,7 @@ import com.rsalanga.knowledgebase.compose.mvvm.R
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
 import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.compose.mvvm.core.messages.UserMessages
-import com.rsalanga.knowledgebase.compose.mvvm.domain.store.CartRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.repository.CartRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine

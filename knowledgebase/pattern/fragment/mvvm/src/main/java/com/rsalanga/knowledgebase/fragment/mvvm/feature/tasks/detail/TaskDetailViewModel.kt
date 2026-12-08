@@ -8,9 +8,9 @@ import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.onFailure
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.LabelRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.label.repository.LabelRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.repository.TaskRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.common.toUi
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 
 /**
  * FMVVM-P5 / N2: [taskId] comes from `TaskDetailKey` through the constructor, decoded with
- * `SavedStateHandle.toRoute()` in the Koin definition (`di/AppModules.kt`).
+ * `SavedStateHandle.toRoute()` in the Koin definition (`di/ViewModelModule.kt`).
  * It is fixed for the VM's lifetime; there is no `load(id)` call after creation (FMVVM-E5).
  *
  * FMVVM-N1: the key carries only the id. This VM observes the repository, so it always shows

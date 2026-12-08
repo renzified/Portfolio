@@ -1,7 +1,7 @@
 package com.rsalanga.knowledgebase.compose.mvvm.feature.orders
 
-import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.Order
-import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.OrderTab
+import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.model.Order
+import com.rsalanga.knowledgebase.compose.mvvm.domain.orders.model.OrderTab
 
 data class OrdersUiState(
     val selectedTab: OrderTab = OrderTab.Active,

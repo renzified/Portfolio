@@ -6,9 +6,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.Priority
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskFilter
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskId
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.common.TaskUi
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

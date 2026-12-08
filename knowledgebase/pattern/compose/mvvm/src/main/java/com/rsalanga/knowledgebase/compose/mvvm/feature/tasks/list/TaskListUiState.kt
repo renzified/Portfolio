@@ -1,7 +1,7 @@
 package com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.list
 
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskFilter
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.common.TaskUi
 
 /**

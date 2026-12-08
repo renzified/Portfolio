@@ -1,7 +1,7 @@
 package com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.edit
 
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.Priority
 
 /** A form: no exclusive phases after load, so a flat data class is right (MVVM-M1). */
 data class EditTaskUiState(

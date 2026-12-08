@@ -4,8 +4,8 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.compose.mvvm.domain.store.CartRepository
-import com.rsalanga.knowledgebase.compose.mvvm.domain.store.PromoRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.repository.CartRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.repository.PromoRepository
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn

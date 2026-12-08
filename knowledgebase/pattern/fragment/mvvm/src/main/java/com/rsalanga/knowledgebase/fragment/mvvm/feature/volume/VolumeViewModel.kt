@@ -3,7 +3,7 @@ package com.rsalanga.knowledgebase.fragment.mvvm.feature.volume
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.settings.SettingsRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.settings.repository.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine

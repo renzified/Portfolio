@@ -12,8 +12,8 @@ import androidx.compose.ui.Modifier
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.ErrorState
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.FullScreenLoading
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskFilter
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskId
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.list.components.TaskListContent
 
 /**

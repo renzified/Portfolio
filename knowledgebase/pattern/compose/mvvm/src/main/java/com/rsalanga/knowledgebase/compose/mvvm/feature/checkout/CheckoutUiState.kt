@@ -1,6 +1,6 @@
 package com.rsalanga.knowledgebase.compose.mvvm.feature.checkout
 
-import com.rsalanga.knowledgebase.compose.mvvm.domain.store.CartLine
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.model.CartLine
 
 /**
  * MVVM-U6: the lines are the domain [CartLine]s. The screen shows their fields as they are, so a

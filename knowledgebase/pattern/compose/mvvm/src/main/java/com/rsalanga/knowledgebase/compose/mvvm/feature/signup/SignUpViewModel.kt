@@ -9,8 +9,8 @@ import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.compose.mvvm.R
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
 import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.compose.mvvm.domain.auth.AuthRepository
-import com.rsalanga.knowledgebase.compose.mvvm.domain.auth.SignUpError
+import com.rsalanga.knowledgebase.compose.mvvm.domain.auth.model.SignUpError
+import com.rsalanga.knowledgebase.compose.mvvm.domain.auth.repository.AuthRepository
 import com.rsalanga.knowledgebase.compose.mvvm.domain.common.onFailure
 import com.rsalanga.knowledgebase.compose.mvvm.domain.common.onSuccess
 import kotlinx.coroutines.flow.MutableStateFlow

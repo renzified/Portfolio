@@ -7,9 +7,9 @@ import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
 import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.compose.mvvm.core.messages.UserMessages
 import com.rsalanga.knowledgebase.compose.mvvm.domain.common.onFailure
-import com.rsalanga.knowledgebase.compose.mvvm.domain.label.LabelRepository
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.label.repository.LabelRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.repository.TaskRepository
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.common.toUi
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine

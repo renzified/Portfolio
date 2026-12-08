@@ -1,8 +1,8 @@
 package com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.common
 
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Task
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.Priority
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.Task
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskId
 
 /**
  * MVVM-M6: the row needs the label *name*, which the domain [Task] doesn't have, so the VM maps

@@ -49,22 +49,26 @@ instead: `:feature` depends on `:domain` only, `:data` on `:domain`, and `:app` 
 ```
 domain/
 ├── common/            AppResult, DomainError, DataError
-└── task/              Task, TaskId, TaskDraft, TaskFilter, TaskError   ← models
-                       TaskRepository                                   ← interface
-                       SaveTaskUseCase, RenameTaskUseCase               ← only if they add logic
+└── task/
+    ├── model/         Task, TaskId, TaskDraft, TaskFilter, TaskError, TaskTitle (rule)
+    ├── repository/    TaskRepository                                   ← interface
+    └── usecase/       SaveTaskUseCase, RenameTaskUseCase               ← only if they add logic
 data/
 ├── common/            safeCall
 └── task/
     ├── TaskRepositoryImpl.kt
-    ├── remote/        TaskDto, TaskRemoteDataSource
-    ├── local/         TaskEntity, TaskDao
+    ├── remote/        TaskDto, TaskRemoteDataSource, InMemoryTaskRemoteDataSource
+    ├── local/         TaskEntity, TaskDao, InMemoryTaskDao
     └── mapper/        TaskMappers.kt
 feature/
-└── tasks/list/        TaskListViewModel, TaskListUiState (+ TaskUi), TaskListRoute
+└── tasks/list/        TaskListViewModel, TaskListUiState, TaskListRoute, TaskListScreen
+di/                    DataModule, DomainModule, ViewModelModule
 ```
 
 An area with an in-process source (MVVM-A6) has no `remote/`, `local/` or `mapper/`: its
-repository is one file (`data/label/InMemoryLabelRepository.kt`).
+repository is one file (`data/label/InMemoryLabelRepository.kt`). The file-level rules for
+these packages (one type per file, what goes in each sub-package, DI files, test layout) are in
+[chapter 15](15-domain-and-data-structure.md).
 
 ## MVVM-A3 — Every model has one home layer, named by suffix (MUST)
 

@@ -1,7 +1,7 @@
 package com.rsalanga.knowledgebase.fragment.mvvm.shell
 
 import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessage
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.session.Session
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.session.model.Session
 
 data class AppUiState(
     val session: Session = Session.Unknown,

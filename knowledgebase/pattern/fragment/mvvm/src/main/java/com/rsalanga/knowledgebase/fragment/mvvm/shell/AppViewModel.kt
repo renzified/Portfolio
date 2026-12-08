@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.session.SessionRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.session.repository.SessionRepository
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn

@@ -17,7 +17,7 @@ val WhileUiSubscribed: SharingStarted = SharingStarted.WhileSubscribed(STOP_TIME
 
 /**
  * FMVVM-P8: dispatchers are injected, never hardcoded in a ViewModel. Koin builds the one
- * production instance (see `di/AppModules.kt`); tests pass test dispatchers.
+ * production instance (see `di/DataModule.kt`); tests pass test dispatchers.
  */
 data class AppDispatchers(val default: CoroutineDispatcher, val io: CoroutineDispatcher)
 

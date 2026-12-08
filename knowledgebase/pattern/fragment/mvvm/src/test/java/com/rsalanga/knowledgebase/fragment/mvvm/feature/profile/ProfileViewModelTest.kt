@@ -1,7 +1,7 @@
 package com.rsalanga.knowledgebase.fragment.mvvm.feature.profile
 
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.AppResult
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.profile.Profile
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.profile.model.Profile
 import com.rsalanga.knowledgebase.fragment.mvvm.testing.FakeProfileRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.testing.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi

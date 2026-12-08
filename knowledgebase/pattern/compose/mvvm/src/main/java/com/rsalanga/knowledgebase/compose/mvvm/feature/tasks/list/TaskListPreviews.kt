@@ -6,9 +6,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.theme.MvvmTheme
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.Priority
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskFilter
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskId
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.common.TaskUi
 
 // MVVM-T4: one preview per sealed phase. Possible only because the Screen is stateless (L2).

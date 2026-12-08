@@ -8,11 +8,11 @@ import com.rsalanga.knowledgebase.fragment.mvvm.data.task.mapper.toEntity
 import com.rsalanga.knowledgebase.fragment.mvvm.data.task.remote.TaskRemoteDataSource
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.AppResult
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.DataError
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Task
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskDraft
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskFilter
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.Task
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskDraft
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskFilter
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.repository.TaskRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -33,25 +33,20 @@ import kotlinx.coroutines.flow.map
  */
 class TaskRepositoryImpl(private val remote: TaskRemoteDataSource, private val dao: TaskDao) :
     TaskRepository {
-
     override fun observeTasks(filter: TaskFilter): Flow<List<Task>> =
         dao.observeAll().map { rows -> rows.map { it.toDomain() }.filter(filter::matches) }
-
     override fun observeTask(id: TaskId): Flow<Task?> =
         dao.observeById(id.value).map { row -> row?.toDomain() }
-
     override suspend fun refresh(): AppResult<Unit, DataError> = safeCall {
         val fresh = remote.fetchTasks()
         dao.replaceAll(fresh.map { it.toEntity() })
     }
-
     override suspend fun toggleDone(id: TaskId): AppResult<Unit, DataError> = safeCall {
         val row = dao.getById(id.value) ?: return@safeCall
         val updated = row.copy(done = !row.done)
         remote.upsert(updated.toDto())
         dao.upsert(updated)
     }
-
     override suspend fun save(draft: TaskDraft): AppResult<TaskId, DataError> = safeCall {
         val id = draft.id ?: TaskId(nextId())
         val done = dao.getById(id.value)?.done ?: false
@@ -60,14 +55,12 @@ class TaskRepositoryImpl(private val remote: TaskRemoteDataSource, private val d
         dao.upsert(row)
         id
     }
-
     override suspend fun rename(id: TaskId, title: String): AppResult<Unit, DataError> = safeCall {
         val row = dao.getById(id.value) ?: return@safeCall
         val updated = row.copy(title = title)
         remote.upsert(updated.toDto())
         dao.upsert(updated)
     }
-
     override suspend fun delete(id: TaskId): AppResult<Unit, DataError> = safeCall {
         remote.delete(id.value)
         dao.deleteById(id.value)

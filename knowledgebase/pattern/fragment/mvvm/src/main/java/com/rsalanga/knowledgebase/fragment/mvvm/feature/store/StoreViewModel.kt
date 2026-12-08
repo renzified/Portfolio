@@ -3,8 +3,8 @@ package com.rsalanga.knowledgebase.fragment.mvvm.feature.store
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rsalanga.knowledgebase.fragment.mvvm.core.WhileUiSubscribed
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.CartRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.ProductRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.repository.CartRepository
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.store.repository.ProductRepository
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn

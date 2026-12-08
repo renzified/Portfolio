@@ -30,9 +30,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.EmptyState
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.RuleNote
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.Priority
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskFilter
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskId
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.common.TaskUi
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.list.TaskListActions
 import com.rsalanga.knowledgebase.compose.mvvm.feature.tasks.list.TaskListUiState

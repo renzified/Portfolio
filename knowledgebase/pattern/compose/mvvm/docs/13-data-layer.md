@@ -147,6 +147,6 @@ internal fun priorityFromWire(value: String?): Priority = when (value?.lowercase
 - **Total**: an unknown value from the wire becomes a safe default (or the row is dropped with
   `mapNotNull`). A new enum value on the server never crashes the app.
 - Tested with plain asserts
-  ([TaskMappersTest](../src/test/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/TaskMappersTest.kt));
+  ([TaskMappersTest](../src/test/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/mapper/TaskMappersTest.kt));
   repositories are tested against fake data sources
   ([TaskRepositoryImplTest](../src/test/java/com/rsalanga/knowledgebase/compose/mvvm/data/task/TaskRepositoryImplTest.kt)).

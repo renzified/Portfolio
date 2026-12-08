@@ -1,7 +1,7 @@
 package com.rsalanga.knowledgebase.compose.mvvm.feature.profile
 
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
-import com.rsalanga.knowledgebase.compose.mvvm.domain.profile.Profile
+import com.rsalanga.knowledgebase.compose.mvvm.domain.profile.model.Profile
 
 sealed interface ProfileUiState {
     data object Loading : ProfileUiState

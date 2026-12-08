@@ -4,11 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import androidx.paging.map
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.feed.FeedRepository
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.feed.Post
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.feed.model.Post
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.feed.repository.FeedRepository
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 
 /**
  * FMVVM-P6 (explicit exception to C1): PagingData is a stream, not a value, so it can't sit in a

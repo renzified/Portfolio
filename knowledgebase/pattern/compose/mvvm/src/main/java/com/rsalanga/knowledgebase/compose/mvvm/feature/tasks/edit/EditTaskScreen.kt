@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.DemoScaffold
 import com.rsalanga.knowledgebase.compose.mvvm.core.designsystem.component.RuleNote
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.Priority
 
 @Immutable
 data class EditTaskActions(
