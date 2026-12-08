@@ -6,14 +6,13 @@ import androidx.navigation.createGraph
 import androidx.navigation.fragment.dialog
 import androidx.navigation.fragment.fragment
 import androidx.navigation.navigation
-import com.rsalanga.knowledgebase.fragment.mvvm.catalog.CatalogFragment
-import com.rsalanga.knowledgebase.fragment.mvvm.catalog.ChapterFragment
+import com.rsalanga.knowledgebase.fragment.mvvm.catalog.chapter.ChapterFragment
+import com.rsalanga.knowledgebase.fragment.mvvm.catalog.home.CatalogFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.account.AccountFragment
-import com.rsalanga.knowledgebase.fragment.mvvm.feature.account.SignInFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkout.CheckoutFragment
-import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkoutflow.AddressStepFragment
-import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkoutflow.PaymentStepFragment
-import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkoutflow.ReviewStepFragment
+import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkoutflow.address.AddressStepFragment
+import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkoutflow.payment.PaymentStepFragment
+import com.rsalanga.knowledgebase.fragment.mvvm.feature.checkoutflow.review.ReviewStepFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.editor.NoteEditorFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.feed.FeedFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.game.snapshot.LiveGameFragment
@@ -23,6 +22,7 @@ import com.rsalanga.knowledgebase.fragment.mvvm.feature.orders.OrdersFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.profile.ProfileFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.report.ReportFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.search.SearchFragment
+import com.rsalanga.knowledgebase.fragment.mvvm.feature.signin.SignInFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.signup.SignUpFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.store.StoreFragment
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.detail.TaskDetailFragment

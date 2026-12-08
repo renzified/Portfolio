@@ -5,8 +5,8 @@ import com.rsalanga.knowledgebase.compose.mvvm.R
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
 import com.rsalanga.knowledgebase.compose.mvvm.domain.common.AppResult
 import com.rsalanga.knowledgebase.compose.mvvm.domain.common.DataError
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskFilter
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskFilter
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskId
 import com.rsalanga.knowledgebase.compose.mvvm.testing.FakeLabelRepository
 import com.rsalanga.knowledgebase.compose.mvvm.testing.FakeTaskRepository
 import com.rsalanga.knowledgebase.compose.mvvm.testing.MainDispatcherRule

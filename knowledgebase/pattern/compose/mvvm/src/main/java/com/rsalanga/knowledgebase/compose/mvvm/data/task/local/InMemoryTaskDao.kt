@@ -1,0 +1,37 @@
+package com.rsalanga.knowledgebase.compose.mvvm.data.task.local
+
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
+
+/** Stands in for the Room table. */
+class InMemoryTaskDao(initial: List<TaskEntity>) : TaskDao {
+    private val rows = MutableStateFlow(initial)
+
+    override fun observeAll(): Flow<List<TaskEntity>> = rows
+
+    override fun observeById(id: Long): Flow<TaskEntity?> =
+        rows.map { list -> list.firstOrNull { it.id == id } }
+
+    override suspend fun getById(id: Long): TaskEntity? = rows.value.firstOrNull { it.id == id }
+
+    override suspend fun upsert(entity: TaskEntity) {
+        // MVVM-M3: never mutate a list that was handed out; always build a new one.
+        rows.update { list ->
+            if (list.any { it.id == entity.id }) {
+                list.map { if (it.id == entity.id) entity else it }
+            } else {
+                list + entity
+            }
+        }
+    }
+
+    override suspend fun replaceAll(entities: List<TaskEntity>) {
+        rows.value = entities
+    }
+
+    override suspend fun deleteById(id: Long) {
+        rows.update { list -> list.filterNot { it.id == id } }
+    }
+}

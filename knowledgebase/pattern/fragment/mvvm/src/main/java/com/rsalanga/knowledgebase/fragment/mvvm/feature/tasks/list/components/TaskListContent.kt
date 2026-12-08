@@ -28,15 +28,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.EmptyState
-import com.rsalanga.knowledgebase.fragment.mvvm.core.ui.RuleNote
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.Priority
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskFilter
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.core.designsystem.component.EmptyState
+import com.rsalanga.knowledgebase.fragment.mvvm.core.designsystem.component.RuleNote
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.Priority
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskFilter
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.common.TaskUi
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.list.TaskListActions
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.list.TaskListUiState
-import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.list.TaskUi
 
+// FMVVM-U3: it has its own UI state (the delete confirmation), so it is a component, not a
+// private part of TaskListScreen.kt.
+// FMVVM-U8: internal; nothing outside this destination uses it.
 @Composable
 internal fun TaskListContent(
     state: TaskListUiState.Content,

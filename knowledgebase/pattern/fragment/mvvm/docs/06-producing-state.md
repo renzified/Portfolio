@@ -125,7 +125,7 @@ in its constructor. What a key may contain: see 10 – FMVVM-N1.
 ```kotlin
 @Serializable data class TaskDetailKey(val taskId: Long)
 
-// di/AppModules.kt
+// di/ViewModelModule.kt
 private inline fun <reified K : Any> Scope.navArgs(): K = get<SavedStateHandle>().toRoute<K>()
 
 viewModel { TaskDetailViewModel(navArgs<TaskDetailKey>().taskId, get(), get()) }
@@ -179,8 +179,7 @@ val title: TextFieldState = savedStateHandle.saveable(
 
 ```kotlin
 class FeedViewModel(repository: FeedRepository) : ViewModel() {
-    val posts: Flow<PagingData<PostUi>> = repository.pagedPosts()
-        .map { page -> page.map { it.toUi() } }
+    val posts: Flow<PagingData<Post>> = repository.pagedPosts()   // map { it.toUi() } if U6 says so
         .cachedIn(viewModelScope)                       // MUST: survives rotation, single upstream
 
     val uiState: StateFlow<FeedUiState> = …            // everything else (header, filters)

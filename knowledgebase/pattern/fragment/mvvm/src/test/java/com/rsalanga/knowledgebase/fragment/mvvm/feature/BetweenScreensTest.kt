@@ -5,8 +5,8 @@ import androidx.lifecycle.SavedStateHandle
 import com.rsalanga.knowledgebase.fragment.mvvm.R
 import com.rsalanga.knowledgebase.fragment.mvvm.core.UiText
 import com.rsalanga.knowledgebase.fragment.mvvm.core.messages.UserMessages
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.SaveTaskUseCase
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.model.TaskId
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.task.usecase.SaveTaskUseCase
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.detail.TaskDetailUiState
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.detail.TaskDetailViewModel
 import com.rsalanga.knowledgebase.fragment.mvvm.feature.tasks.edit.EditTaskViewModel

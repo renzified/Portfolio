@@ -1,7 +1,7 @@
 package com.rsalanga.knowledgebase.fragment.mvvm.feature.profile
 
 import com.rsalanga.knowledgebase.fragment.mvvm.domain.common.AppResult
-import com.rsalanga.knowledgebase.fragment.mvvm.domain.profile.Profile
+import com.rsalanga.knowledgebase.fragment.mvvm.domain.profile.model.Profile
 import com.rsalanga.knowledgebase.fragment.mvvm.testing.FakeProfileRepository
 import com.rsalanga.knowledgebase.fragment.mvvm.testing.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -39,7 +39,7 @@ class ProfileViewModelTest {
         viewModel.retry()
 
         assertEquals(
-            ProfileUiState.Content(ProfileUi("Ana", "ana@example.com")),
+            ProfileUiState.Content(Profile("Ana", "ana@example.com")),
             viewModel.uiState.value
         )
         assertEquals(2, repository.calls)

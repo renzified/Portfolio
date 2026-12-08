@@ -1,7 +1,7 @@
 package com.rsalanga.knowledgebase.compose.mvvm.data.label
 
-import com.rsalanga.knowledgebase.compose.mvvm.domain.label.Label
-import com.rsalanga.knowledgebase.compose.mvvm.domain.label.LabelRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.label.model.Label
+import com.rsalanga.knowledgebase.compose.mvvm.domain.label.repository.LabelRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

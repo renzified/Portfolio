@@ -4,9 +4,9 @@ import com.rsalanga.knowledgebase.compose.mvvm.R
 import com.rsalanga.knowledgebase.compose.mvvm.core.UiText
 import com.rsalanga.knowledgebase.compose.mvvm.domain.common.onFailure
 import com.rsalanga.knowledgebase.compose.mvvm.domain.common.onSuccess
-import com.rsalanga.knowledgebase.compose.mvvm.domain.store.Discount
-import com.rsalanga.knowledgebase.compose.mvvm.domain.store.PromoError
-import com.rsalanga.knowledgebase.compose.mvvm.domain.store.PromoRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.model.Discount
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.model.PromoError
+import com.rsalanga.knowledgebase.compose.mvvm.domain.store.repository.PromoRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

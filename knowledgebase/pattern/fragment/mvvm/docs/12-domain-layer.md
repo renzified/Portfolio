@@ -12,7 +12,7 @@ and the typed errors. It knows nothing about Android, the network, or the databa
 
 **Only exception:** `androidx.paging.PagingData` in a repository signature. It comes from
 `paging-common` (no Android dependencies) and paging can't be expressed without it.
-([Feed.kt](../src/main/java/com/rsalanga/knowledgebase/fragment/mvvm/domain/feed/Feed.kt))
+([FeedRepository.kt](../src/main/java/com/rsalanga/knowledgebase/fragment/mvvm/domain/feed/repository/FeedRepository.kt))
 
 No `Context`, no `@StringRes`, no `UiText`, no `R`. If the domain needs something
 platform-specific (a clock, a locale, an id generator), declare an interface in `domain/` and
@@ -48,7 +48,7 @@ data class Cart(val lines: List<CartLine> = emptyList()) {
 ## FMVVM-D3 — Repository interfaces live in the domain (MUST)
 
 ```kotlin
-// domain/task/TaskRepository.kt
+// domain/task/repository/TaskRepository.kt
 interface TaskRepository {
     fun observeTasks(filter: TaskFilter): Flow<List<Task>>       // reads: Flow, observeX
     fun observeTask(id: TaskId): Flow<Task?>
@@ -141,7 +141,7 @@ It MUST NOT live in:
 - the ViewModel: a second screen would copy it, and the copies drift.
 
 ```kotlin
-// domain/task/Task.kt
+// domain/task/model/TaskTitle.kt
 fun normalizeTaskTitle(raw: String): String? = raw.trim().takeIf { it.isNotEmpty() }
 ```
 
@@ -164,5 +164,5 @@ class SaveTaskUseCase(private val repository: TaskRepository) {      // interfac
 - Stateless: no fields except constructor dependencies. Koin `factory`, not `single`.
 - Main-safe. CPU-heavy work uses an injected dispatcher (FMVVM-P8).
 - Tests: the use case is tested with fake repositories
-  ([SaveTaskUseCaseTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/domain/task/SaveTaskUseCaseTest.kt)).
+  ([SaveTaskUseCaseTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/domain/task/usecase/SaveTaskUseCaseTest.kt)).
   ViewModel tests use the **real** use case around a fake repository; use cases are never faked.

@@ -14,13 +14,13 @@ import com.rsalanga.knowledgebase.compose.mvvm.core.WhileUiSubscribed
 import com.rsalanga.knowledgebase.compose.mvvm.core.messages.UserMessages
 import com.rsalanga.knowledgebase.compose.mvvm.domain.common.onFailure
 import com.rsalanga.knowledgebase.compose.mvvm.domain.common.onSuccess
-import com.rsalanga.knowledgebase.compose.mvvm.domain.label.LabelRepository
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.Priority
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.SaveTaskUseCase
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskDraft
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskError
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskId
-import com.rsalanga.knowledgebase.compose.mvvm.domain.task.TaskRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.label.repository.LabelRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.Priority
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskDraft
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskError
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.model.TaskId
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.repository.TaskRepository
+import com.rsalanga.knowledgebase.compose.mvvm.domain.task.usecase.SaveTaskUseCase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,21 +30,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-/** A form: no exclusive phases after load, so a flat data class is right (MVVM-M1). */
-data class EditTaskUiState(
-    val isNew: Boolean = true,
-    val selectedLabelId: Long? = null,
-    val labelName: String? = null,
-    val priority: Priority = Priority.Normal,
-    val canSave: Boolean = false,
-    val isSaving: Boolean = false,
-    val hasPhoto: Boolean = false,
-    // MVVM-E3: one-off outcomes are state; each has an `xHandled()`/`messageShown()` callback.
-    val navigateBack: Boolean = false,
-    val requestCameraPermission: Boolean = false,
-    val userMessage: UiText? = null
-)
 
 /**
  * Chapter 7 in one screen:

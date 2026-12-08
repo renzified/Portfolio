@@ -158,9 +158,9 @@ Each layer below the ViewModel has its own plain JVM test, with fakes one layer 
 
 | Under test | Fake | Example |
 |---|---|---|
-| Use case | repository interfaces | [SaveTaskUseCaseTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/domain/task/SaveTaskUseCaseTest.kt) |
+| Use case | repository interfaces | [SaveTaskUseCaseTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/domain/task/usecase/SaveTaskUseCaseTest.kt) |
 | Repository | data sources (`FakeTaskRemoteDataSource`, in-memory DAO) | [TaskRepositoryImplTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/data/task/TaskRepositoryImplTest.kt) |
-| Mappers | nothing (pure functions) | [TaskMappersTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/data/task/TaskMappersTest.kt) |
+| Mappers | nothing (pure functions) | [TaskMappersTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/data/task/mapper/TaskMappersTest.kt) |
 | Layer dependencies (FMVVM-A1) | nothing (reads the sources) | [LayerDependencyTest](../src/test/java/com/rsalanga/knowledgebase/fragment/mvvm/architecture/LayerDependencyTest.kt) |
 
 - A ViewModel test uses the **real** use case wrapped around a fake repository

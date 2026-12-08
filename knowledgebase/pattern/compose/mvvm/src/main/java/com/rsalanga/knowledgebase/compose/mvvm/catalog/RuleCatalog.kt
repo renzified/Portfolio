@@ -260,7 +260,8 @@ val RuleCatalog: List<Chapter> = listOf(
             Demo(
                 title = "Fakes + MainDispatcherRule",
                 rules = "T1",
-                description = "src/test/…/testing/MainDispatcherRule.kt and testing/Fakes.kt"
+                description = "src/test/…/testing/MainDispatcherRule.kt and " +
+                    "testing/FakeTaskRepository.kt"
             ),
             Demo(
                 title = "Collector in backgroundScope",
@@ -367,8 +368,53 @@ val RuleCatalog: List<Chapter> = listOf(
             Demo(
                 title = "Mappers and repository tests",
                 rules = "R6 R7",
-                description = "src/test/…/data/task/TaskMappersTest.kt and " +
+                description = "src/test/…/data/task/mapper/TaskMappersTest.kt and " +
                     "TaskRepositoryImplTest.kt"
+            )
+        )
+    ),
+    Chapter(
+        number = 14,
+        title = "Presentation structure",
+        demos = listOf(
+            Demo(
+                title = "Tasks: one file per role",
+                rules = "U1 U2 U3 U5",
+                description = "feature/tasks/list has Route, Screen, UiState, ViewModel, " +
+                    "Previews and components/ as separate files. TaskUi is in tasks/common.",
+                key = TaskListKey
+            ),
+            Demo(
+                title = "Domain model vs XUi",
+                rules = "U6",
+                description = "Profile puts the domain Profile in its UiState (same shape). " +
+                    "Store wraps Product in ProductUi because it adds the cart quantity.",
+                key = StoreKey
+            ),
+            Demo(
+                title = "Structure test",
+                rules = "U2 U4 U7",
+                description = "src/test/…/architecture/PresentationStructureTest.kt fails the " +
+                    "build on misnamed files or sibling-destination imports."
+            )
+        )
+    ),
+    Chapter(
+        number = 15,
+        title = "Domain and data structure",
+        demos = listOf(
+            Demo(
+                title = "Tasks: domain and data packages",
+                rules = "O1 O2 O3 O5 O6",
+                description = "domain/task/{model,repository,usecase} and data/task/{remote," +
+                    "local,mapper}: one type per file, interfaces apart from implementations.",
+                key = TaskListKey
+            ),
+            Demo(
+                title = "Structure test",
+                rules = "O1 O2 O3 O5",
+                description = "src/test/…/architecture/LayerStructureTest.kt fails the build " +
+                    "on misplaced or misnamed domain/data files."
             )
         )
     )

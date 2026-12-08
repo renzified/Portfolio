@@ -222,13 +222,18 @@ Libraries this rulebook needs (in `libs.versions.toml`, declared in the module's
 ## Folder layout (per feature)
 ```
 feature/tasks/
+├── common/TaskUi.kt              ← UI model shared by list and detail
 ├── list/
+│   ├── TaskListFragment.kt       ← Fragment only
+│   ├── TaskListScreen.kt         ← Screen + TaskListActions
+│   ├── TaskListUiState.kt        ← UiState (+ UI models only this destination uses)
 │   ├── TaskListViewModel.kt
-│   ├── TaskListUiState.kt        ← UiState + UI models (TaskUi)
-│   ├── TaskListFragment.kt       ← Fragment + Screen
-│   └── components/               ← stateless pieces (TaskRow, EmptyState…)
+│   ├── TaskListPreviews.kt
+│   └── components/               ← stateless pieces only this destination uses
 └── detail/ ...
 navigation/
 ├── Keys.kt                       ← every @Serializable XKey + result request keys
 └── AppNavGraph.kt                ← the graph (declares destinations; navigates nowhere)
 ```
+The full rules (files per role, where shared components and UI models go, when to write an
+`XUi`) are in [chapter 14](14-presentation-structure.md).

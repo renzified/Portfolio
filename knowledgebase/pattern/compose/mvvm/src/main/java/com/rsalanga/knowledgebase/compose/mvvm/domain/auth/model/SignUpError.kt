@@ -1,0 +1,10 @@
+package com.rsalanga.knowledgebase.compose.mvvm.domain.auth.model
+
+import com.rsalanga.knowledgebase.compose.mvvm.domain.common.DomainError
+
+/** MVVM-D4: "email taken" is a business outcome, so it is a case of its own, not a string. */
+sealed interface SignUpError : DomainError {
+    data object EmailTaken : SignUpError
+
+    data object Network : SignUpError
+}
